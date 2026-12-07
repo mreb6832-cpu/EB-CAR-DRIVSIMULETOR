@@ -2,118 +2,251 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#080d16">
-  <title>EB CAR DRIVSIMULETOR</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07111e">
+<title>EB CAR DRIVSIMULETOR | Ultimate Edition</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ min-height:100vh;
+ color:#fff;
+ font-family:Arial,Helvetica,sans-serif;
+ background:
+ radial-gradient(ellipse at 50% 40%,#17456a 0%,transparent 55%),
+ linear-gradient(135deg,#050b14,#101d30 55%,#050b14);
+}
+button{cursor:pointer;font-weight:bold}
+header{
+ display:flex;justify-content:space-between;align-items:center;
+ padding:20px 5%;border-bottom:1px solid #ffffff20;
+}
+.logo{font-size:23px;font-weight:900;color:#4acaff;letter-spacing:2px}
+.status{color:#8edcff;font-size:12px}
+main{
+ min-height:calc(100vh - 75px);
+ display:grid;grid-template-columns:1fr 1fr;
+ align-items:center;gap:35px;padding:45px 8%;
+}
+.intro h1{
+ font-size:clamp(38px,6vw,76px);
+ line-height:1.02;margin:0 0 15px;
+}
+.intro h1 span{color:#38bdff}
+.intro p{color:#b7c8d9;line-height:1.7;max-width:520px}
+.tag{
+ display:inline-block;color:#58caff;border:1px solid #299bdc;
+ padding:8px 13px;border-radius:30px;font-size:12px;
+ margin-bottom:18px;
+}
+.car-scene{
+ height:300px;display:flex;align-items:center;justify-content:center;
+ position:relative;overflow:hidden;
+}
+.car-scene:before{
+ content:"";position:absolute;width:85%;height:100px;
+ bottom:35px;border-radius:50%;
+ background:#168bd344;filter:blur(35px);
+}
+.car{
+ position:relative;width:min(440px,90%);height:125px;
+ transform:skewX(-8deg);
+ filter:drop-shadow(0 20px 20px #0009);
+}
+.car-body{
+ position:absolute;bottom:15px;left:2%;width:96%;height:65px;
+ background:linear-gradient(160deg,#fff,#a9bac8 45%,#42566b);
+ border-radius:35px 65px 22px 22px;
+}
+.car-top{
+ position:absolute;left:26%;top:5px;width:48%;height:65px;
+ background:linear-gradient(130deg,#d9f5ff,#315b78 60%,#152a3d);
+ clip-path:polygon(20% 0,80% 0,100% 100%,0 100%);
+ border:2px solid #b8d7e7;
+}
+.wheel{
+ position:absolute;bottom:0;width:58px;height:58px;
+ border-radius:50%;background:#090d12;border:9px solid #59616b;
+ box-shadow:inset 0 0 0 5px #171e28;
+}
+.w1{left:15%}.w2{right:13%}
+.light{
+ position:absolute;right:2%;bottom:52px;width:22px;height:12px;
+ background:#d8f6ff;box-shadow:0 0 15px #8bdcff;
+}
+.menu{
+ background:#081726e8;border:1px solid #2a83b866;
+ border-radius:20px;padding:25px;
+ box-shadow:0 20px 70px #0007;
+}
+.menu h2{margin:0 0 18px;font-size:22px}
+.menu button{
+ width:100%;padding:16px;margin:7px 0;border-radius:10px;
+ color:white;background:#122d45;border:1px solid #28516e;
+ font-size:14px;transition:.2s;
+}
+.menu button:hover{background:#087eb9;transform:translateY(-2px)}
+.menu .play{
+ background:linear-gradient(90deg,#0786c7,#19b8ed);
+ border:0;font-size:17px;padding:19px;
+}
+.small-buttons{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.small-buttons button{font-size:12px}
+#notice{
+ display:none;margin-top:12px;padding:12px;
+ border-radius:9px;background:#102e43;color:#bceaff;
+ font-size:13px;line-height:1.5;
+}
+footer{
+ text-align:center;color:#718da5;font-size:11px;
+ padding:15px;border-top:1px solid #ffffff12;
+}
+.modal{
+ display:none;position:fixed;inset:0;background:#000b;
+ align-items:center;justify-content:center;padding:18px;z-index:5;
+}
+.modal-box{
+ width:min(440px,100%);background:#0b1c2c;
+ border:1px solid #328ac1;border-radius:17px;padding:24px;
+}
+.modal-box h2{margin-top:0}
+.modal-box select{
+ width:100%;padding:13px;background:#142b40;color:white;
+ border:1px solid #38769d;border-radius:8px;margin:10px 0;
+}
+.modal-box button{padding:12px;border:0;border-radius:8px;color:white;background:#087fbd}
+.close{float:right}
+@media(max-width:800px){
+ main{grid-template-columns:1fr;padding:30px 6%;gap:10px}
+ .intro{text-align:center}
+ .intro p{margin:0 auto}
+ .car-scene{height:220px}
+ .menu{padding:20px}
+ header{padding:17px 5%}
+ .logo{font-size:17px}
+}
+</style>
 </head>
 
 <body>
-  <div class="background"></div>
+<header>
+ <div class="logo">EB CAR DRIVSIMULETOR</div>
+ <div class="status">ULTIMATE EDITION</div>
+</header>
 
-  <header class="topbar">
-    <div class="logo">EB <span>CAR DRIVSIMULETOR</span></div>
-    <div class="status">● SYSTEM ONLINE</div>
-  </header>
+<main>
+ <section class="intro">
+  <div class="tag">OPEN WORLD DRIVING EXPERIENCE</div>
+  <h1>DRIVE YOUR<br><span>OWN WORLD.</span></h1>
+  <p>
+   Explore a large 3D world, drive your favourite cars,
+   discover the city and countryside, and enjoy the driving experience.
+  </p>
 
-  <main class="screen">
-    <section class="hero">
-      <p class="eyebrow">OPEN WORLD DRIVING EXPERIENCE</p>
+  <div class="car-scene">
+   <div class="car">
+    <div class="car-top"></div>
+    <div class="car-body"></div>
+    <div class="wheel w1"></div>
+    <div class="wheel w2"></div>
+    <div class="light"></div>
+   </div>
+  </div>
+ </section>
 
-      <h1>
-        DRIVE YOUR<br>
-        <span>OWN WORLD.</span>
-      </h1>
+ <section class="menu">
+  <h2>MAIN MENU</h2>
 
-      <p class="intro">
-        Explore the roads. Choose your car. Experience the drive.
-      </p>
+  <button class="play" onclick="location.href='drive.html'">
+   ▶ START GAME
+  </button>
 
-      <div class="menu">
-        <button id="playBtn" class="primary">START GAME</button>
+  <button onclick="location.href='garage.html'">
+   🚘 GARAGE
+  </button>
 
-        <button onclick="window.location.href='garage.html'">
-          GARAGE
-        </button>
+  <button onclick="showNotice('MULTIPLAYER')">
+   🌐 MULTIPLAYER
+  </button>
 
-        <button id="controllerBtn">
-          CONTROLLER SETTINGS
-        </button>
+  <button onclick="openControllers()">
+   🎮 CONTROLLER SETTINGS
+  </button>
 
-        <button id="settingsBtn">SETTINGS</button>
-      </div>
-    </section>
+  <div class="small-buttons">
+   <button onclick="showNotice('SETTINGS')">⚙ SETTINGS</button>
+   <button onclick="showNotice('PROFILE')">👤 PROFILE</button>
+  </div>
 
-    <section class="car-scene">
-      <div class="light"></div>
+  <div id="notice"></div>
+ </section>
+</main>
 
-      <div class="car-placeholder">
-        <div class="car-label">3D VEHICLE PREVIEW</div>
-        <div class="car-icon">🚘</div>
-        <p>YOUR DRIVING WORLD STARTS HERE</p>
-      </div>
-    </section>
-  </main>
+<footer>
+ EB CAR DRIVSIMULETOR · ULTIMATE EDITION · PC & MOBILE
+</footer>
 
-  <section id="controllerPanel" class="panel hidden">
-    <div class="panel-card">
-      <button class="close" id="closePanel">×</button>
+<div class="modal" id="controllerModal">
+ <div class="modal-box">
+  <button class="close" onclick="closeControllers()">✕</button>
+  <h2>🎮 CONTROLLER SETTINGS</h2>
+  <p>Choose how you want to drive.</p>
 
-      <p class="eyebrow">CONTROL CONFIGURATION</p>
-      <h2>CHOOSE YOUR CONTROLLER</h2>
+  <select id="controllerChoice">
+   <option value="keyboard">Keyboard</option>
+   <option value="playstation">PlayStation Controller</option>
+   <option value="phone">Phone Controller</option>
+  </select>
 
-      <div class="controller-options">
+  <button onclick="saveController()">SAVE CONTROLLER</button>
+  <div id="controllerInfo" style="color:#9edfff;margin-top:15px;font-size:13px"></div>
+ </div>
+</div>
 
-        <button class="control-option" data-control="phone">
-          <span>📱</span>
-          <strong>PHONE CONTROLLER</strong>
-          <small>Use your phone as a steering controller</small>
-        </button>
+<script>
+const notice=document.getElementById("notice");
 
-        <button class="control-option" data-control="playstation">
-          <span>🎮</span>
-          <strong>PLAYSTATION CONTROLLER</strong>
-          <small>Connect a compatible PS controller</small>
-        </button>
+function showNotice(section){
+ notice.style.display="block";
 
-        <button class="control-option" data-control="keyboard">
-          <span>⌨️</span>
-          <strong>KEYBOARD</strong>
-          <small>Drive using WASD or arrow keys</small>
-        </button>
+ if(section==="MULTIPLAYER"){
+  notice.textContent=
+   "Multiplayer is planned for the online update. Online sessions are not connected yet.";
+ }else if(section==="SETTINGS"){
+  notice.textContent=
+   "Use Controller Settings to select your driving controls. More settings are coming.";
+ }else{
+  notice.textContent=
+   "Player profiles and online accounts are planned for a future update.";
+ }
+}
 
-      </div>
+function openControllers(){
+ document.getElementById("controllerModal").style.display="flex";
+ const saved=localStorage.getItem("ebController")||"keyboard";
+ document.getElementById("controllerChoice").value=saved;
+}
 
-      <p id="controllerMessage" class="message">
-        Select the controller you want to use.
-      </p>
-    </div>
-  </section>
+function closeControllers(){
+ document.getElementById("controllerModal").style.display="none";
+}
 
-  <section id="gamePanel" class="panel hidden">
-    <div class="panel-card">
-      <button class="close" id="closeGame">×</button>
+function saveController(){
+ const choice=document.getElementById("controllerChoice").value;
+ localStorage.setItem("ebController",choice);
 
-      <p class="eyebrow">EB CAR DRIVSIMULETOR</p>
-      <h2>WELCOME TO THE GARAGE</h2>
+ const info=document.getElementById("controllerInfo");
 
-      <p>
-        Choose your vehicle and prepare for your driving experience.
-      </p>
-
-      <button class="primary"
-        onclick="window.location.href='garage.html'">
-        OPEN GARAGE
-      </button>
-    </div>
-  </section>
-
-  <footer>
-    <span>EB CAR DRIVSIMULETOR</span>
-    <span>VERSION 1.0 • DEVELOPMENT BUILD</span>
-  </footer>
-
-  <script src="src/main.js"></script>
+ if(choice==="keyboard"){
+  info.textContent="Keyboard selected. Use W A S D or arrow keys to drive.";
+ }else if(choice==="playstation"){
+  info.textContent="PlayStation selected. Connect your controller before entering the game.";
+ }else{
+  info.textContent="Phone Controller selected. QR phone pairing will be connected in the controller update.";
+ }
+}
+</script>
 </body>
 </html>
