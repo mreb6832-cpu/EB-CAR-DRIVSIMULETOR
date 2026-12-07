@@ -8,6 +8,7 @@
   <title>EB CAR DRIVSIMULETOR</title>
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
   <div class="background"></div>
 
@@ -19,21 +20,34 @@
   <main class="screen">
     <section class="hero">
       <p class="eyebrow">OPEN WORLD DRIVING EXPERIENCE</p>
-      <h1>DRIVE YOUR<br><span>OWN WORLD.</span></h1>
+
+      <h1>
+        DRIVE YOUR<br>
+        <span>OWN WORLD.</span>
+      </h1>
+
       <p class="intro">
         Explore the roads. Choose your car. Experience the drive.
       </p>
 
       <div class="menu">
         <button id="playBtn" class="primary">START GAME</button>
-        <button id="garageBtn">GARAGE</button>
-        <button id="controllerBtn">CONTROLLER SETTINGS</button>
+
+        <button onclick="window.location.href='garage.html'">
+          GARAGE
+        </button>
+
+        <button id="controllerBtn">
+          CONTROLLER SETTINGS
+        </button>
+
         <button id="settingsBtn">SETTINGS</button>
       </div>
     </section>
 
     <section class="car-scene">
       <div class="light"></div>
+
       <div class="car-placeholder">
         <div class="car-label">3D VEHICLE PREVIEW</div>
         <div class="car-icon">🚘</div>
@@ -45,10 +59,12 @@
   <section id="controllerPanel" class="panel hidden">
     <div class="panel-card">
       <button class="close" id="closePanel">×</button>
+
       <p class="eyebrow">CONTROL CONFIGURATION</p>
       <h2>CHOOSE YOUR CONTROLLER</h2>
 
       <div class="controller-options">
+
         <button class="control-option" data-control="phone">
           <span>📱</span>
           <strong>PHONE CONTROLLER</strong>
@@ -66,6 +82,7 @@
           <strong>KEYBOARD</strong>
           <small>Drive using WASD or arrow keys</small>
         </button>
+
       </div>
 
       <p id="controllerMessage" class="message">
@@ -77,9 +94,18 @@
   <section id="gamePanel" class="panel hidden">
     <div class="panel-card">
       <button class="close" id="closeGame">×</button>
+
       <p class="eyebrow">EB CAR DRIVSIMULETOR</p>
       <h2>WELCOME TO THE GARAGE</h2>
-      <p>The 3D driving world and vehicle selection are coming in the next phase.</p>
+
+      <p>
+        Choose your vehicle and prepare for your driving experience.
+      </p>
+
+      <button class="primary"
+        onclick="window.location.href='garage.html'">
+        OPEN GARAGE
+      </button>
     </div>
   </section>
 
