@@ -7,49 +7,42 @@
 <title>EB CAR DRIVSIMULETOR</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;overflow:hidden;background:#101820;color:white;font-family:Arial,sans-serif}
+body{margin:0;overflow:hidden;background:#101820;color:white;font-family:Arial}
+button{border:1px solid #ffffff44;border-radius:9px;padding:9px 12px;background:#10263b;color:white;font-weight:bold}
+button.active{background:#087fa8}
 #game{position:fixed;inset:0}
-canvas{display:block}
-button{border:1px solid #ffffff33;border-radius:9px;padding:10px 13px;background:#10263b;color:white;font-weight:bold}
-button.active{background:#087fa8;border-color:#45dfff}
-#top{position:fixed;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}
-.panel{background:#07131de8;border:1px solid #ffffff33;border-radius:12px;padding:10px 13px;pointer-events:auto}
-#speed{font-size:27px;color:#48dfff;font-weight:bold}
-#topbuttons{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;pointer-events:auto}
-#dashboard{position:fixed;bottom:0;left:0;right:0;height:112px;background:linear-gradient(transparent,#07101af5 18%);display:flex;align-items:end;justify-content:center;gap:15px;padding:12px 10px}
-.gauge{width:85px;height:85px;border:3px solid #48dfff;border-radius:50%;background:#081522;display:flex;flex-direction:column;justify-content:center;align-items:center}
-.gauge strong{font-size:20px;color:#4ce1ff}
-.gauge small{font-size:10px;color:#a8c7d9}
-#fuelBar{width:75px;height:7px;background:#34495a;border-radius:9px;overflow:hidden;margin-top:5px}
+#top{position:fixed;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;pointer-events:none}
+.panel{background:#07131de8;border:1px solid #ffffff33;border-radius:12px;padding:10px;pointer-events:auto}
+#speed{font-size:25px;color:#48dfff;font-weight:bold}
+#topbuttons{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:5px;pointer-events:auto}
+#status{position:fixed;top:90px;left:50%;transform:translateX(-50%);font-weight:bold;text-shadow:0 2px 5px black}
+#dashboard{position:fixed;bottom:0;left:0;right:0;height:105px;background:linear-gradient(transparent,#07101af5);display:flex;align-items:end;justify-content:center;gap:12px;padding:8px}
+.gauge{width:75px;height:75px;border:3px solid #48dfff;border-radius:50%;background:#081522;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.gauge strong{font-size:18px;color:#4ce1ff}
+.gauge small{font-size:10px}
+#fuelBar{width:60px;height:6px;background:#34495a;margin-top:4px}
 #fuelFill{height:100%;width:100%;background:#40d99b}
-#gearbox{display:flex;gap:4px;align-items:center}
-.gear{padding:9px 10px}
-#steeringArea{position:fixed;bottom:125px;left:15px;width:120px;height:120px;touch-action:none}
-#steeringWheel{width:110px;height:110px;border:9px solid #aeb8c2;border-radius:50%;background:#111c2caa;position:relative;touch-action:none;transform:rotate(0deg)}
-#steeringWheel:before{content:"";position:absolute;left:12px;right:12px;top:43px;height:8px;background:#aeb8c2}
-#steeringWheel:after{content:"";position:absolute;top:12px;bottom:12px;left:43px;width:8px;background:#aeb8c2}
-#steeringCenter{position:absolute;inset:35px;border-radius:50%;background:#40556a;z-index:2}
-#pedals{position:fixed;bottom:125px;right:14px;display:flex;gap:8px}
-.pedal{width:63px;height:66px;border-radius:13px;background:#10263be8;border:2px solid #48dfff;touch-action:none}
-#indicatorStatus{position:fixed;top:90px;left:50%;transform:translateX(-50%);color:#6aff8b;font-size:13px;font-weight:bold;text-shadow:0 1px 5px black}
-@media(min-width:850px){
- #steeringArea,#pedals{opacity:.55}
- #dashboard{height:105px}
-}
+#gearbox{display:flex;gap:3px}
+#steeringArea{position:fixed;bottom:115px;left:12px;width:110px;height:110px;touch-action:none}
+#steeringWheel{width:105px;height:105px;border:9px solid #aeb8c2;border-radius:50%;background:#111c2caa;position:relative;touch-action:none}
+#steeringWheel:before{content:"";position:absolute;left:10px;right:10px;top:40px;height:7px;background:#aeb8c2}
+#steeringWheel:after{content:"";position:absolute;top:10px;bottom:10px;left:40px;width:7px;background:#aeb8c2}
+#pedals{position:fixed;bottom:115px;right:12px;display:flex;gap:7px}
+.pedal{width:58px;height:62px;border:2px solid #48dfff;touch-action:none}
 @media(max-width:550px){
- #dashboard{height:100px;gap:7px;padding-bottom:8px}
- .gauge{width:67px;height:67px}
- .gauge strong{font-size:16px}
- .gear{padding:8px 7px;font-size:11px}
- #steeringArea{bottom:112px;left:8px;transform:scale(.85);transform-origin:bottom left}
- #pedals{bottom:112px;right:8px}
- .pedal{width:53px;height:58px;font-size:11px}
- #topbuttons button{padding:8px;font-size:10px}
- #speed{font-size:21px}
+ #topbuttons button{font-size:9px;padding:7px}
+ #speed{font-size:20px}
+ #dashboard{gap:5px}
+ .gauge{width:62px;height:62px}
+ .gauge strong{font-size:15px}
+ #steeringArea{transform:scale(.85);transform-origin:bottom left;bottom:108px;left:5px}
+ #pedals{bottom:108px;right:5px}
+ .pedal{width:48px;height:55px;font-size:10px}
 }
 </style>
 </head>
 <body>
+
 <div id="game"></div>
 
 <div id="top">
@@ -59,21 +52,20 @@ button.active{background:#087fa8;border-color:#45dfff}
  </div>
  <div id="topbuttons">
   <button id="cameraBtn">3RD PERSON</button>
-  <button id="leftSignal">◀</button>
-  <button id="rightSignal">▶</button>
+  <button id="leftBtn">◀</button>
+  <button id="rightBtn">▶</button>
   <button id="hazardBtn">HAZARD</button>
   <button id="lightBtn">LIGHTS</button>
   <button id="hornBtn">HORN</button>
+  <button id="refuelBtn">REFUEL</button>
   <button onclick="location.href='garage.html'">EXIT</button>
  </div>
 </div>
 
-<div id="indicatorStatus"></div>
+<div id="status"></div>
 
 <div id="steeringArea">
- <div id="steeringWheel">
-  <div id="steeringCenter"></div>
- </div>
+ <div id="steeringWheel"></div>
 </div>
 
 <div id="pedals">
@@ -83,7 +75,7 @@ button.active{background:#087fa8;border-color:#45dfff}
 
 <div id="dashboard">
  <div class="gauge">
-  <strong id="rpm">0</strong>
+  <strong id="rpm">0.7</strong>
   <small>RPM ×1000</small>
  </div>
  <div class="gauge">
@@ -102,13 +94,14 @@ button.active{background:#087fa8;border-color:#45dfff}
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 
+// SCENE
 const scene=new THREE.Scene();
 scene.background=new THREE.Color(0x87b8d5);
-scene.fog=new THREE.Fog(0x87b8d5,65,240);
+scene.fog=new THREE.Fog(0x87b8d5,70,260);
 
 const camera=new THREE.PerspectiveCamera(65,innerWidth/innerHeight,.1,500);
 const renderer=new THREE.WebGLRenderer({antialias:true});
-renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
 renderer.setSize(innerWidth,innerHeight);
 renderer.shadowMap.enabled=true;
 document.getElementById('game').appendChild(renderer.domElement);
@@ -119,6 +112,7 @@ sun.position.set(-25,45,20);
 sun.castShadow=true;
 scene.add(sun);
 
+// GROUND AND ROAD
 const ground=new THREE.Mesh(
  new THREE.PlaneGeometry(500,500),
  new THREE.MeshStandardMaterial({color:0x47734a})
@@ -144,6 +138,7 @@ for(let z=-240;z<250;z+=12){
  scene.add(line);
 }
 
+// CITY BUILDINGS
 for(let i=0;i<42;i++){
  const side=i%2===0?1:-1;
  const h=5+Math.random()*15;
@@ -158,6 +153,7 @@ for(let i=0;i<42;i++){
  scene.add(building);
 }
 
+// TREES
 for(let i=0;i<65;i++){
  const side=i%2===0?1:-1;
  const x=side*(17+Math.random()*17);
@@ -168,6 +164,7 @@ for(let i=0;i<65;i++){
  );
  trunk.position.set(x,1.1,z);
  scene.add(trunk);
+
  const leaves=new THREE.Mesh(
   new THREE.SphereGeometry(1.7,8,8),
   new THREE.MeshStandardMaterial({color:0x236b35})
@@ -176,7 +173,7 @@ for(let i=0;i<65;i++){
  scene.add(leaves);
 }
 
-// Selected car from Garage
+// PLAYER CAR
 const selected=localStorage.getItem('ebSelectedCar')||'bmw';
 const colors={
  bmw:0xf2f4f5,sport:0xd71920,suv:0x171b23,
@@ -227,11 +224,10 @@ for(const x of [-1.05,1.05]){
  }
 }
 
-// Interior
+// INTERIOR
 const interior=new THREE.Group();
 car.add(interior);
-const dashMat=new THREE.MeshStandardMaterial({color:0x171c24});
-addBox(interior,1.65,.3,.5,dashMat,0,1.25,.72);
+addBox(interior,1.65,.3,.5,black,0,1.25,.72);
 addBox(interior,.65,.65,.55,black,-.55,1,-.55);
 addBox(interior,.65,.65,.55,black,.55,1,-.55);
 
@@ -241,12 +237,154 @@ const steeringWheel=new THREE.Mesh(
 steeringWheel.position.set(-.48,1.48,.77);
 interior.add(steeringWheel);
 
-// Dashboard display
-addBox(interior,.45,.18,.04,
- new THREE.MeshStandardMaterial({color:0x087fa8,emissive:0x087fa8}),
- 0,1.48,.96);
+// TRAFFIC CARS
+const trafficCars=[];
 
-// State
+function createTrafficCar(x,z,color){
+ const group=new THREE.Group();
+
+ const body=new THREE.Mesh(
+  new THREE.BoxGeometry(1.8,.65,3.7),
+  new THREE.MeshStandardMaterial({color,metalness:.3,roughness:.5})
+ );
+ body.position.y=.65;
+ group.add(body);
+
+ const roof=new THREE.Mesh(
+  new THREE.BoxGeometry(1.45,.65,1.8),
+  new THREE.MeshStandardMaterial({color:0x263b50})
+ );
+ roof.position.set(0,1.2,-.1);
+ group.add(roof);
+
+ for(const wx of [-.95,.95]){
+  for(const wz of [-1.15,1.15]){
+   const wheel=new THREE.Mesh(
+    new THREE.CylinderGeometry(.32,.32,.2,16),black
+   );
+   wheel.rotation.z=Math.PI/2;
+   wheel.position.set(wx,.35,wz);
+   group.add(wheel);
+  }
+ }
+
+ group.position.set(x,0,z);
+ scene.add(group);
+ trafficCars.push({mesh:group,speed:5+Math.random()*5});
+}
+
+for(let i=0;i<12;i++){
+ createTrafficCar(
+  i%2===0?-3.5:3.5,
+  -100+i*18,
+  [0xff2222,0xffffff,0x222222,0x1976d2,0xe0b52b][i%5]
+ );
+}
+
+// TRAFFIC LIGHT
+const trafficLight=new THREE.Group();
+trafficLight.position.set(5,0,25);
+scene.add(trafficLight);
+
+const pole=new THREE.Mesh(
+ new THREE.CylinderGeometry(.12,.12,5,12),
+ new THREE.MeshStandardMaterial({color:0x555555})
+);
+pole.position.y=2.5;
+trafficLight.add(pole);
+
+const signalBox=new THREE.Mesh(
+ new THREE.BoxGeometry(.8,2,.55),
+ black
+);
+signalBox.position.set(0,5,0);
+trafficLight.add(signalBox);
+
+function makeTrafficLamp(color,y){
+ const lamp=new THREE.Mesh(
+  new THREE.SphereGeometry(.22,16,16),
+  new THREE.MeshStandardMaterial({color,emissive:color})
+ );
+ lamp.position.set(0,y,.3);
+ trafficLight.add(lamp);
+ return lamp;
+}
+
+const redLight=makeTrafficLamp(0xff0000,5.65);
+const yellowLight=makeTrafficLamp(0xffff00,5);
+const greenLight=makeTrafficLamp(0x00ff00,4.35);
+
+// PETROL STATION
+const station=new THREE.Group();
+station.position.set(21,0,45);
+scene.add(station);
+
+const stationBuilding=new THREE.Mesh(
+ new THREE.BoxGeometry(12,5,9),
+ new THREE.MeshStandardMaterial({color:0xe5e5e5})
+);
+stationBuilding.position.set(0,2.5,0);
+station.add(stationBuilding);
+
+const stationRoof=new THREE.Mesh(
+ new THREE.BoxGeometry(14,.5,10),
+ new THREE.MeshStandardMaterial({color:0xd62828})
+);
+stationRoof.position.set(0,5.2,0);
+station.add(stationRoof);
+
+const pump=new THREE.Mesh(
+ new THREE.BoxGeometry(1.2,2,.9),
+ new THREE.MeshStandardMaterial({color:0x1679bd})
+);
+pump.position.set(-5,1,7);
+station.add(pump);
+
+const sign=new THREE.Mesh(
+ new THREE.BoxGeometry(3,.8,.2),
+ new THREE.MeshStandardMaterial({color:0x168c48,emissive:0x063318})
+);
+sign.position.set(-5,5,4.5);
+station.add(sign);
+
+// PEDESTRIANS
+const pedestrians=[];
+
+for(let i=0;i<8;i++){
+ const person=new THREE.Group();
+
+ const shirt=new THREE.Mesh(
+  new THREE.CylinderGeometry(.22,.28,.8,8),
+  new THREE.MeshStandardMaterial({
+   color:[0x1976d2,0xffaa22,0xeeeeee,0x333333][i%4]
+  })
+ );
+ shirt.position.y=1.1;
+ person.add(shirt);
+
+ const head=new THREE.Mesh(
+  new THREE.SphereGeometry(.23,12,12),
+  new THREE.MeshStandardMaterial({color:0xd9a078})
+ );
+ head.position.y=1.7;
+ person.add(head);
+
+ for(const x of [-.13,.13]){
+  const leg=new THREE.Mesh(
+   new THREE.BoxGeometry(.13,.65,.16),black
+  );
+  leg.position.set(x,.4,0);
+  person.add(leg);
+ }
+
+ person.position.set(i%2===0?9:-9,0,-70+i*20);
+ scene.add(person);
+ pedestrians.push({
+  mesh:person,direction:i%2===0?1:-1,startX:person.position.x
+ });
+}
+
+// GAME STATE
 let speed=0;
 let heading=0;
 let steering=0;
@@ -260,14 +398,15 @@ let steerPointer=false;
 let steerStartX=0;
 let steerStartValue=0;
 let steerTouch=0;
+let trafficTimer=0;
 
 const keys={};
 const touch={gas:false,brake:false};
+
+// AUDIO
 let audioContext=null;
 let engineOsc=null;
 let engineGain=null;
-let hornOsc=null;
-let hornGain=null;
 
 function startAudio(){
  if(audioContext)return;
@@ -283,6 +422,7 @@ function startAudio(){
  engineGain.connect(audioContext.destination);
  engineOsc.start();
 }
+
 function updateEngineSound(){
  if(!audioContext)return;
  const running=gear!=='P'&&gear!=='N'&&fuel>0;
@@ -290,6 +430,7 @@ function updateEngineSound(){
  engineOsc.frequency.setTargetAtTime(rpm/18,audioContext.currentTime,.08);
  engineGain.gain.setTargetAtTime(running?.035:0,audioContext.currentTime,.12);
 }
+
 function playHorn(){
  startAudio();
  if(!audioContext)return;
@@ -305,7 +446,7 @@ function playHorn(){
 }
 document.getElementById('hornBtn').onclick=playHorn;
 
-// Keyboard
+// KEYBOARD
 window.addEventListener('keydown',e=>{
  keys[e.key.toLowerCase()]=true;
  if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault();
@@ -314,14 +455,20 @@ window.addEventListener('keydown',e=>{
 });
 window.addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
 
-// Mobile pedals
+// MOBILE PEDALS
 function holdButton(id,name){
  const b=document.getElementById(id);
  b.addEventListener('pointerdown',e=>{
-  e.preventDefault();touch[name]=true;b.classList.add('active');
-  b.setPointerCapture(e.pointerId);startAudio();
+  e.preventDefault();
+  touch[name]=true;
+  b.classList.add('active');
+  b.setPointerCapture(e.pointerId);
+  startAudio();
  });
- const stop=e=>{touch[name]=false;b.classList.remove('active')};
+ const stop=()=>{
+  touch[name]=false;
+  b.classList.remove('active');
+ };
  b.addEventListener('pointerup',stop);
  b.addEventListener('pointercancel',stop);
  b.addEventListener('lostpointercapture',stop);
@@ -329,8 +476,9 @@ function holdButton(id,name){
 holdButton('gasBtn','gas');
 holdButton('brakeBtn','brake');
 
-// Steering wheel drag
+// STEERING
 const wheelUI=document.getElementById('steeringWheel');
+
 wheelUI.addEventListener('pointerdown',e=>{
  steerPointer=true;
  steerStartX=e.clientX;
@@ -338,12 +486,14 @@ wheelUI.addEventListener('pointerdown',e=>{
  wheelUI.setPointerCapture(e.pointerId);
  startAudio();
 });
+
 wheelUI.addEventListener('pointermove',e=>{
  if(!steerPointer)return;
  steerTouch=THREE.MathUtils.clamp(
   steerStartValue+(e.clientX-steerStartX)/65,-1,1
  );
 });
+
 function stopSteering(){
  steerPointer=false;
  steerTouch=0;
@@ -351,69 +501,90 @@ function stopSteering(){
 wheelUI.addEventListener('pointerup',stopSteering);
 wheelUI.addEventListener('pointercancel',stopSteering);
 
-// Gear selector
+// GEARBOX
 document.querySelectorAll('[data-gear]').forEach(button=>{
  button.addEventListener('click',()=>{
   const next=button.dataset.gear;
   if(Math.abs(speed)>2&&next==='P')return;
   gear=next;
-  document.querySelectorAll('.gear').forEach(b=>b.classList.toggle('active',b===button));
+  document.querySelectorAll('.gear').forEach(b=>{
+   b.classList.toggle('active',b===button);
+  });
   document.getElementById('gearLabel').textContent='GEAR: '+gear;
   startAudio();
  });
 });
 
-// Camera
+// CAMERA
 function changeCamera(){
  cockpit=!cockpit;
- document.getElementById('cameraBtn').textContent=cockpit?'COCKPIT':'3RD PERSON';
+ document.getElementById('cameraBtn').textContent=
+  cockpit?'COCKPIT':'3RD PERSON';
 }
 document.getElementById('cameraBtn').onclick=changeCamera;
 
-// Lights
+// LIGHTS
 document.getElementById('lightBtn').onclick=()=>{
  lights=!lights;
- headlights.forEach(h=>h.material.emissive.setHex(lights?0xffffff:0x111111));
+ headlights.forEach(h=>{
+  h.material.emissive.setHex(lights?0xffffff:0x111111);
+ });
  document.getElementById('lightBtn').classList.toggle('active',lights);
 };
 
-// Indicators
+// INDICATORS
 function setSignal(value){
  signal=signal===value?'off':value;
  hazard=false;
- document.getElementById('indicatorStatus').textContent=
- signal==='off'?'':signal==='left'?'◀ LEFT INDICATOR':'RIGHT INDICATOR ▶';
- document.getElementById('leftSignal').classList.toggle('active',signal==='left');
- document.getElementById('rightSignal').classList.toggle('active',signal==='right');
+ document.getElementById('status').textContent=
+  signal==='off'?'':signal==='left'?'◀ LEFT INDICATOR':'RIGHT INDICATOR ▶';
+ document.getElementById('leftBtn').classList.toggle('active',signal==='left');
+ document.getElementById('rightBtn').classList.toggle('active',signal==='right');
  document.getElementById('hazardBtn').classList.remove('active');
 }
-document.getElementById('leftSignal').onclick=()=>setSignal('left');
-document.getElementById('rightSignal').onclick=()=>setSignal('right');
+document.getElementById('leftBtn').onclick=()=>setSignal('left');
+document.getElementById('rightBtn').onclick=()=>setSignal('right');
+
 document.getElementById('hazardBtn').onclick=()=>{
  hazard=!hazard;
  signal='off';
- document.getElementById('indicatorStatus').textContent=hazard?'⚠ HAZARD LIGHTS':'';
+ document.getElementById('status').textContent=hazard?'⚠ HAZARD LIGHTS':'';
  document.getElementById('hazardBtn').classList.toggle('active',hazard);
- document.getElementById('leftSignal').classList.remove('active');
- document.getElementById('rightSignal').classList.remove('active');
+ document.getElementById('leftBtn').classList.remove('active');
+ document.getElementById('rightBtn').classList.remove('active');
 };
 
-// Gamepad
+// REFUEL
+document.getElementById('refuelBtn').onclick=()=>{
+ const distance=car.position.distanceTo(new THREE.Vector3(21,0,45));
+ if(distance<12){
+  fuel=100;
+  document.getElementById('fuelText').textContent='100%';
+  document.getElementById('fuelFill').style.width='100%';
+  document.getElementById('status').textContent='PETROL REFILLED!';
+ }else{
+  document.getElementById('status').textContent='DRIVE CLOSER TO PETROL STATION';
+ }
+};
+
+// GAMEPAD
 function getGamepad(){
  const pads=navigator.getGamepads?navigator.getGamepads():[];
  return Array.from(pads).find(p=>p&&p.connected);
 }
 
-const cameraClock=new THREE.Clock();
+// ANIMATION
+const clock=new THREE.Clock();
 camera.position.set(0,5,-9);
 
 function animate(){
  requestAnimationFrame(animate);
- const dt=Math.min(cameraClock.getDelta(),.04);
+ const dt=Math.min(clock.getDelta(),.04);
  const pad=getGamepad();
 
  const gasKey=keys.w||keys.arrowup||touch.gas;
  const brakeKey=keys.s||keys.arrowdown||touch.brake;
+
  let steeringInput=(keys.a||keys.arrowleft?1:0)-
                    (keys.d||keys.arrowright?1:0);
 
@@ -439,6 +610,7 @@ function animate(){
   if(Math.abs(speed)>1)speed*=Math.pow(.90,dt*60);
   else speed=0;
  }
+
  if(gear==='P'||gear==='N')speed*=Math.pow(.75,dt*60);
  if(!gas&&!brake)speed*=Math.pow(.988,dt*60);
 
@@ -450,6 +622,7 @@ function animate(){
  if(gear!=='P'&&gear!=='N'){
   heading+=steering*Math.min(Math.abs(speed)/12,1)*
    Math.sign(speed||1)*1.5*dt;
+
   car.position.x+=Math.sin(heading)*speed*dt;
   car.position.z+=Math.cos(heading)*speed*dt;
  }
@@ -459,14 +632,43 @@ function animate(){
  wheelUI.style.transform=`rotate(${steering*110}deg)`;
  wheels.forEach(w=>w.rotation.x+=speed*dt*1.7);
 
- // Fuel consumption
+ // FUEL
  if(gas&&fuel>0&&gear!=='P'&&gear!=='N'){
   fuel=Math.max(0,fuel-.012*dt);
  }
 
- // Dashboard readings
+ // TRAFFIC CARS
+ trafficCars.forEach(item=>{
+  item.mesh.position.z-=item.speed*dt;
+  if(item.mesh.position.z < -130){
+   item.mesh.position.z=130;
+  }
+ });
+
+ // TRAFFIC LIGHT CYCLE
+ trafficTimer+=dt;
+ const cycle=trafficTimer%18;
+ const phase=cycle<8?0:cycle<10?1:2;
+
+ redLight.material.emissive.setHex(phase===0?0xff0000:0x000000);
+ yellowLight.material.emissive.setHex(phase===1?0xffff00:0x000000);
+ greenLight.material.emissive.setHex(phase===2?0x00ff00:0x000000);
+
+ redLight.material.color.setHex(phase===0?0xff0000:0x330000);
+ yellowLight.material.color.setHex(phase===1?0xffff00:0x555500);
+ greenLight.material.color.setHex(phase===2?0x00ff00:0x005500);
+
+ // PEDESTRIANS
+ pedestrians.forEach(person=>{
+  person.mesh.position.x+=person.direction*dt*.65;
+  if(Math.abs(person.mesh.position.x-person.startX)>3){
+   person.direction*=-1;
+  }
+ });
+
+ // DASHBOARD
  const rpm=gear==='P'||gear==='N'?700:Math.min(7000,800+Math.abs(speed)*85);
- document.getElementById('rpm').textContent=Math.round(rpm/100)/10;
+ document.getElementById('rpm').textContent=(rpm/1000).toFixed(1);
  document.getElementById('fuelText').textContent=Math.round(fuel)+'%';
  document.getElementById('fuelFill').style.width=fuel+'%';
  document.getElementById('fuelFill').style.background=fuel<20?'#ff4444':'#40d99b';
@@ -474,7 +676,9 @@ function animate(){
 
  updateEngineSound();
 
- // Camera position
+ // CAMERA
+ car.updateMatrixWorld(true);
+
  if(cockpit){
   const pos=new THREE.Vector3(0,1.62,.35).applyMatrix4(car.matrixWorld);
   const target=new THREE.Vector3(steering*.5,1.4,9).applyMatrix4(car.matrixWorld);
@@ -488,24 +692,21 @@ function animate(){
   camera.lookAt(car.position.x,1.1,car.position.z);
  }
 
- // Blink indicator lights
+ // BLINK STATUS
  const blink=Math.floor(performance.now()/450)%2===0;
- const showBlink=blink&&(hazard||signal!=='off');
- if(showBlink){
-  document.getElementById('indicatorStatus').style.opacity='1';
- }else{
-  document.getElementById('indicatorStatus').style.opacity='0.25';
- }
+ document.getElementById('status').style.opacity=
+  blink&&(hazard||signal!=='off')?1:.35;
 
  renderer.render(scene,camera);
 }
+
 animate();
 
 window.addEventListener('resize',()=>{
  camera.aspect=innerWidth/innerHeight;
  camera.updateProjectionMatrix();
  renderer.setSize(innerWidth,innerHeight);
- renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));
+ renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
 });
 </script>
 </body>
