@@ -2,679 +2,329 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#080d16">
-  <title>EB CAR DRIVSIMULETOR - Garage</title>
-
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      background: #080d16;
-      color: white;
-      font-family: Arial, sans-serif;
-      min-height: 100vh;
-      overflow-x: hidden;
-    }
-
-    header {
-      height: 72px;
-      padding: 0 5%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: #0c1522;
-      border-bottom: 1px solid #ffffff20;
-    }
-
-    .logo {
-      font-size: 19px;
-      font-weight: 900;
-      letter-spacing: 1px;
-    }
-
-    .logo span {
-      color: #43d5ff;
-    }
-
-    .wallet {
-      color: #ffd45a;
-      font-weight: bold;
-      font-size: 14px;
-    }
-
-    .back {
-      color: #43d5ff;
-      text-decoration: none;
-      font-size: 12px;
-    }
-
-    .heading {
-      text-align: center;
-      padding: 30px 15px 15px;
-    }
-
-    .eyebrow {
-      color: #43d5ff;
-      letter-spacing: 4px;
-      font-size: 11px;
-      font-weight: bold;
-    }
-
-    h1 {
-      font-size: clamp(30px, 6vw, 55px);
-      margin: 12px 0;
-    }
-
-    h1 span {
-      color: #43d5ff;
-    }
-
-    .subtitle {
-      color: #91a5ba;
-      font-size: 13px;
-    }
-
-    .showroom {
-      width: 92%;
-      max-width: 1150px;
-      height: 440px;
-      margin: 20px auto;
-      border: 1px solid #43d5ff55;
-      border-radius: 14px;
-      overflow: hidden;
-      position: relative;
-      background: #101b2a;
-    }
-
-    #garageCanvas {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-
-    .showroom-label {
-      position: absolute;
-      left: 18px;
-      bottom: 17px;
-      color: #43d5ff;
-      font-size: 10px;
-      letter-spacing: 3px;
-      pointer-events: none;
-    }
-
-    .camera-tip {
-      position: absolute;
-      right: 15px;
-      bottom: 15px;
-      color: #d3dfeb;
-      font-size: 10px;
-      pointer-events: none;
-    }
-
-    .vehicle-info {
-      text-align: center;
-      margin: 20px 10px;
-    }
-
-    .vehicle-info h2 {
-      font-size: 25px;
-      color: #43d5ff;
-    }
-
-    .vehicle-info p {
-      color: #9aacc0;
-      margin-top: 8px;
-      font-size: 13px;
-    }
-
-    .vehicles {
-      width: 92%;
-      max-width: 1000px;
-      margin: 25px auto;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-    }
-
-    .vehicle-card {
-      background: #111e2e;
-      border: 1px solid #ffffff20;
-      border-radius: 10px;
-      padding: 18px 10px;
-      text-align: center;
-      color: white;
-      cursor: pointer;
-      transition: .2s;
-    }
-
-    .vehicle-card:hover,
-    .vehicle-card.active {
-      border-color: #43d5ff;
-      background: #19334a;
-    }
-
-    .vehicle-card .emoji {
-      font-size: 42px;
-      margin-bottom: 10px;
-    }
-
-    .vehicle-card strong {
-      display: block;
-      font-size: 13px;
-    }
-
-    .vehicle-card small {
-      display: block;
-      color: #9aacc0;
-      margin-top: 8px;
-    }
-
-    .actions {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin: 25px 10px 45px;
-    }
-
-    button {
-      border: 1px solid #43d5ff55;
-      background: #14283b;
-      color: white;
-      padding: 15px 25px;
-      border-radius: 7px;
-      font-weight: bold;
-      cursor: pointer;
-      transition: .2s;
-    }
-
-    button:hover {
-      background: #214663;
-      border-color: #43d5ff;
-    }
-
-    button.primary {
-      background: #43d5ff;
-      color: #07111c;
-      border: none;
-    }
-
-    button:disabled {
-      opacity: .5;
-      cursor: not-allowed;
-    }
-
-    footer {
-      text-align: center;
-      color: #71849a;
-      padding: 20px;
-      border-top: 1px solid #ffffff20;
-      font-size: 10px;
-      letter-spacing: 2px;
-    }
-
-    @media (max-width: 650px) {
-      header {
-        padding: 0 12px;
-      }
-
-      .logo {
-        font-size: 13px;
-      }
-
-      .showroom {
-        height: 330px;
-      }
-
-      .vehicles {
-        grid-template-columns: 1fr;
-      }
-
-      .camera-tip {
-        font-size: 9px;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EB CAR DRIVSIMULETOR - GARAGE</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080e18;color:white;font-family:Arial,sans-serif}
+header{height:70px;padding:0 22px;display:flex;align-items:center;justify-content:space-between;background:#101b2c;border-bottom:1px solid #263950}
+.logo{font-size:20px;font-weight:900;color:#4bdcff}
+.wallet{background:#1b3047;padding:12px 16px;border-radius:12px;color:#ffe36a;font-weight:bold}
+button{border:0;border-radius:9px;padding:12px 17px;font-weight:bold;cursor:pointer;color:white;background:#087fa8}
+button:hover{filter:brightness(1.2)}
+.back{background:#29394d}
+main{max-width:1250px;margin:auto;padding:22px}
+h1{font-size:27px;margin:5px 0}
+.subtitle{color:#9eafc4;margin-bottom:20px}
+.layout{display:grid;grid-template-columns:1.6fr 1fr;gap:20px}
+.showroom{background:linear-gradient(#1b334d,#0b1524);height:430px;border-radius:16px;overflow:hidden;position:relative;border:1px solid #304762}
+canvas{width:100%;height:100%;display:block}
+.showroom-label{position:absolute;top:15px;left:15px;background:#07131dcc;padding:9px 13px;border-radius:8px;font-size:12px}
+.car-info{background:#111e30;padding:22px;border-radius:16px;border:1px solid #263950}
+.car-info h2{margin:5px 0 8px;font-size:27px}
+.price{font-size:22px;color:#ffe36a;font-weight:bold;margin:15px 0}
+.specs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0}
+.spec{background:#1b2b40;padding:13px;border-radius:9px}
+.spec small{color:#9eafc4}
+.spec strong{display:block;margin-top:5px}
+.actions{display:flex;gap:9px;flex-wrap:wrap}
+.actions button{flex:1}
+.section-title{margin:30px 0 15px}
+.cars{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.car-card{background:#111e30;border:1px solid #293d55;border-radius:13px;padding:15px;cursor:pointer;transition:.2s}
+.car-card:hover,.car-card.selected{border-color:#39d5ff;background:#172b42}
+.car-icon{height:85px;display:flex;align-items:center;justify-content:center;font-size:55px}
+.car-card h3{margin:8px 0}
+.car-card p{color:#a7b8cc;font-size:13px}
+.car-card strong{color:#ffe36a}
+.notice{color:#a9c2d5;font-size:12px;margin-top:15px;line-height:1.5}
+@media(max-width:750px){
+ main{padding:13px}
+ .layout{grid-template-columns:1fr}
+ .showroom{height:310px}
+ .cars{grid-template-columns:repeat(2,1fr)}
+ header{padding:0 12px}
+ .logo{font-size:15px}
+}
+@media(max-width:390px){.cars{grid-template-columns:1fr}}
+</style>
 </head>
-
 <body>
 
 <header>
-  <a class="back" href="index.html">← MAIN MENU</a>
-  <div class="logo">EB <span>CAR DRIVSIMULETOR</span></div>
-  <div class="wallet">🪙 <span id="coins">1200</span></div>
+ <div class="logo">EB CAR DRIVSIMULETOR</div>
+ <div class="wallet">🪙 <span id="coins">1200</span></div>
 </header>
 
-<section class="heading">
-  <p class="eyebrow">VEHICLE SELECTION</p>
-  <h1>YOUR <span>GARAGE</span></h1>
-  <p class="subtitle">Choose your vehicle and explore the showroom.</p>
-</section>
+<main>
+ <button class="back" onclick="location.href='index.html'">← MAIN MENU</button>
+ <h1>MY GARAGE</h1>
+ <div class="subtitle">Choose your car and get ready to drive.</div>
 
-<section class="showroom">
-  <canvas id="garageCanvas"></canvas>
-  <div class="showroom-label">3D VEHICLE SHOWROOM</div>
-  <div class="camera-tip">DRAG TO ROTATE • SCROLL TO ZOOM</div>
-</section>
+ <div class="layout">
+  <div class="showroom">
+   <div class="showroom-label">3D CAR SHOWROOM · DRAG TO ROTATE</div>
+   <div id="viewer" style="width:100%;height:100%"></div>
+  </div>
 
-<section class="vehicle-info">
-  <h2 id="carName">WHITE SPORTS SEDAN</h2>
-  <p id="carDescription">Free vehicle • Available</p>
-</section>
+  <div class="car-info">
+   <div style="color:#42d7ff;font-size:12px">SELECTED VEHICLE</div>
+   <h2 id="carName">White BMW</h2>
+   <div id="carDescription" style="color:#9eafc4">Luxury sedan</div>
+   <div class="price" id="carPrice">FREE</div>
+   <div class="specs">
+    <div class="spec"><small>TOP SPEED</small><strong id="carSpeed">250 KM/H</strong></div>
+    <div class="spec"><small>POWER</small><strong id="carPower">300 HP</strong></div>
+    <div class="spec"><small>TYPE</small><strong id="carType">SEDAN</strong></div>
+    <div class="spec"><small>STATUS</small><strong id="carStatus">OWNED</strong></div>
+   </div>
+   <div class="actions">
+    <button id="buyButton">SELECT CAR</button>
+    <button onclick="enterCar()">ENTER CAR 🚗</button>
+   </div>
+   <p class="notice">Coins and ownership in this prototype are saved locally in this browser. They are not yet connected to an online account or real payment system.</p>
+  </div>
+ </div>
 
-<section class="vehicles">
-
-  <button class="vehicle-card active" data-car="bmw">
-    <div class="emoji">🚘</div>
-    <strong>WHITE SPORTS SEDAN</strong>
-    <small>FREE • OWNED</small>
-  </button>
-
-  <button class="vehicle-card" data-car="sport">
-    <div class="emoji">🏎️</div>
-    <strong>RED SUPERCAR</strong>
-    <small>500 COINS</small>
-  </button>
-
-  <button class="vehicle-card" data-car="suv">
-    <div class="emoji">🚙</div>
-    <strong>BLACK SUV</strong>
-    <small>900 COINS</small>
-  </button>
-
-</section>
-
-<div class="actions">
-  <button id="buyButton">UNLOCK VEHICLE</button>
-  <button id="enterButton" class="primary">ENTER CAR</button>
-</div>
-
-<footer>
-  EB CAR DRIVSIMULETOR • 3D GARAGE DEVELOPMENT
-</footer>
+ <h2 class="section-title">AVAILABLE VEHICLES</h2>
+ <div class="cars" id="carList"></div>
+</main>
 
 <script type="module">
-import * as THREE from
-"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js";
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+import {OrbitControls} from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js';
 
-import { OrbitControls } from
-"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/controls/OrbitControls.js";
+const cars=[
+ {id:'bmw',name:'White BMW',description:'Luxury performance sedan',color:0xf3f3f3,price:0,speed:250,power:300,type:'SEDAN',icon:'🚘'},
+ {id:'sport',name:'Red Supercar',description:'High performance sports car',color:0xd71920,price:500,speed:330,power:600,type:'SPORT',icon:'🏎️'},
+ {id:'suv',name:'Black SUV',description:'Powerful family SUV',color:0x171b23,price:900,speed:220,power:350,type:'SUV',icon:'🚙'},
+ {id:'blue',name:'Blue Coupe',description:'Modern city coupe',color:0x1678d2,price:1200,speed:270,power:400,type:'COUPE',icon:'🚗'},
+ {id:'green',name:'Green Racer',description:'Track racing vehicle',color:0x16a36b,price:1800,speed:350,power:700,type:'RACER',icon:'🏎️'},
+ {id:'silver',name:'Silver Sedan',description:'Comfortable premium sedan',color:0x9ca8b5,price:1500,speed:240,power:280,type:'SEDAN',icon:'🚘'}
+];
 
-// GAME DATA
-const cars = {
-  bmw: {
-    name: "WHITE SPORTS SEDAN",
-    color: 0xf2f2f2,
-    price: 0,
-    description: "Free vehicle • Available",
-    height: 1.5,
-    length: 3.8
-  },
+let coins=Number(localStorage.getItem('ebCoins'));
+if(!Number.isFinite(coins)) coins=1200;
 
-  sport: {
-    name: "RED SUPERCAR",
-    color: 0xc71925,
-    price: 500,
-    description: "Sports vehicle • Unlockable",
-    height: 1.35,
-    length: 4.1
-  },
+let owned=JSON.parse(localStorage.getItem('ebOwned')||'["bmw"]');
+let selected='bmw';
 
-  suv: {
-    name: "BLACK SUV",
-    color: 0x171b22,
-    price: 900,
-    description: "Off-road vehicle • Unlockable",
-    height: 1.9,
-    length: 3.9
-  }
-};
+const viewer=document.getElementById('viewer');
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0x152940);
 
-let coins = Number(localStorage.getItem("ebCoins") || 1200);
+const camera=new THREE.PerspectiveCamera(42,1,0.1,100);
+camera.position.set(6,4,8);
 
-let owned = JSON.parse(
-  localStorage.getItem("ebOwnedCars") || '["bmw"]'
+const renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.shadowMap.enabled=true;
+renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+viewer.appendChild(renderer.domElement);
+
+const controls=new OrbitControls(camera,renderer.domElement);
+controls.enableDamping=true;
+controls.target.set(0,1,0);
+controls.minDistance=5;
+controls.maxDistance=13;
+controls.maxPolarAngle=Math.PI/2;
+
+scene.add(new THREE.HemisphereLight(0xffffff,0x40516a,2));
+const light=new THREE.DirectionalLight(0xffffff,3);
+light.position.set(5,9,6);
+light.castShadow=true;
+scene.add(light);
+
+const floor=new THREE.Mesh(
+ new THREE.CircleGeometry(7,64),
+ new THREE.MeshStandardMaterial({color:0x263b50,roughness:.7})
 );
-
-let selected = "bmw";
-
-const canvas = document.getElementById("garageCanvas");
-
-const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x101b2a);
-scene.fog = new THREE.Fog(0x101b2a, 14, 35);
-
-const camera = new THREE.PerspectiveCamera(
-  45,
-  canvas.clientWidth / canvas.clientHeight,
-  0.1,
-  100
-);
-
-camera.position.set(6, 3.4, 8);
-
-const renderer = new THREE.WebGLRenderer({
-  canvas,
-  antialias: true
-});
-
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
-renderer.setSize(canvas.clientWidth, canvas.clientHeight);
-renderer.shadowMap.enabled = true;
-renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-renderer.outputColorSpace = THREE.SRGBColorSpace;
-
-const controls = new OrbitControls(camera, renderer.domElement);
-controls.enableDamping = true;
-controls.minDistance = 4;
-controls.maxDistance = 12;
-controls.maxPolarAngle = Math.PI / 2.05;
-controls.target.set(0, 0.9, 0);
-
-// LIGHTING
-scene.add(new THREE.HemisphereLight(0xc8e5ff, 0x17202b, 2));
-
-const mainLight = new THREE.DirectionalLight(0xffffff, 3);
-mainLight.position.set(5, 9, 6);
-mainLight.castShadow = true;
-scene.add(mainLight);
-
-const blueLight = new THREE.PointLight(0x168cff, 35, 18);
-blueLight.position.set(-5, 4, 1);
-scene.add(blueLight);
-
-const redLight = new THREE.PointLight(0xff244c, 18, 12);
-redLight.position.set(5, 3, -5);
-scene.add(redLight);
-
-// FLOOR
-const floor = new THREE.Mesh(
-  new THREE.PlaneGeometry(50, 50),
-  new THREE.MeshStandardMaterial({
-    color: 0x182535,
-    metalness: 0.55,
-    roughness: 0.35
-  })
-);
-
-floor.rotation.x = -Math.PI / 2;
-floor.receiveShadow = true;
+floor.rotation.x=-Math.PI/2;
+floor.position.y=-.05;
+floor.receiveShadow=true;
 scene.add(floor);
 
-// DISPLAY PLATFORM
-const platform = new THREE.Mesh(
-  new THREE.CylinderGeometry(3.2, 3.2, 0.22, 64),
-  new THREE.MeshStandardMaterial({
-    color: 0x263e53,
-    metalness: 0.8,
-    roughness: 0.3
-  })
+const platform=new THREE.Mesh(
+ new THREE.CylinderGeometry(3.4,3.4,.2,64),
+ new THREE.MeshStandardMaterial({color:0x51677b,metalness:.5,roughness:.4})
 );
-
-platform.position.y = 0.12;
-platform.receiveShadow = true;
+platform.position.y=.05;
+platform.receiveShadow=true;
 scene.add(platform);
 
-// CAR MODEL
-let carGroup;
+const carGroup=new THREE.Group();
+scene.add(carGroup);
 
-function box(parent, width, height, depth, x, y, z, material) {
-  const mesh = new THREE.Mesh(
-    new THREE.BoxGeometry(width, height, depth),
-    material
-  );
-
-  mesh.position.set(x, y, z);
-  mesh.castShadow = true;
-  mesh.receiveShadow = true;
-  parent.add(mesh);
-
-  return mesh;
+function box(parent,w,h,d,material,x,y,z){
+ const mesh=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);
+ mesh.position.set(x,y,z);
+ mesh.castShadow=true;
+ mesh.receiveShadow=true;
+ parent.add(mesh);
+ return mesh;
 }
 
-function makeCar(data) {
-  const group = new THREE.Group();
+function buildCar(data){
+ carGroup.clear();
 
-  const paint = new THREE.MeshStandardMaterial({
-    color: data.color,
-    metalness: 0.75,
-    roughness: 0.23
-  });
+ const paint=new THREE.MeshStandardMaterial({
+  color:data.color,metalness:.65,roughness:.28
+ });
+ const glass=new THREE.MeshStandardMaterial({
+  color:0x172b3b,metalness:.35,roughness:.15
+ });
+ const rubber=new THREE.MeshStandardMaterial({color:0x101115});
+ const metal=new THREE.MeshStandardMaterial({color:0xabb7c2,metalness:.8,roughness:.2});
+ const lightMat=new THREE.MeshStandardMaterial({color:0xffffff,emissive:0x555555});
+ const tail=new THREE.MeshStandardMaterial({color:0xff2222,emissive:0x770000});
 
-  const glass = new THREE.MeshStandardMaterial({
-    color: 0x183249,
-    metalness: 0.5,
-    roughness: 0.15
-  });
+ const isSUV=data.type==='SUV';
+ const isSport=data.type==='SPORT'||data.type==='RACER';
+ const bodyHeight=isSUV?1.05:.75;
 
-  const rubber = new THREE.MeshStandardMaterial({
-    color: 0x090b0e,
-    roughness: 0.9
-  });
+ box(carGroup,2.1,bodyHeight,4.4,paint,0,.72,0);
+ box(carGroup,1.75,isSUV?1.05:.72,2.25,glass,0,1.35,-.2);
 
-  const rimMaterial = new THREE.MeshStandardMaterial({
-    color: 0xb9c5d0,
-    metalness: 0.9,
-    roughness: 0.2
-  });
+ // Roof
+ box(carGroup,1.72,.13,2.1,paint,0,isSUV?2.0:1.72,-.2);
 
-  const length = data.length;
+ // Front bumper
+ box(carGroup,2.08,.22,.2,metal,0,.48,2.18);
+ box(carGroup,2.08,.22,.2,metal,0,.48,-2.18);
 
-  // Main body
-  box(group, length, 0.62, 1.7, 0, 0.85, 0, paint);
+ // Lights
+ box(carGroup,.48,.2,.08,lightMat,-.7,.85,2.23);
+ box(carGroup,.48,.2,.08,lightMat,.7,.85,2.23);
+ box(carGroup,.42,.18,.08,tail,-.7,.85,-2.23);
+ box(carGroup,.42,.18,.08,tail,.7,.85,-2.23);
 
-  // Upper cabin
-  box(
-    group,
-    length * 0.55,
-    data.height * 0.48,
-    1.38,
-    -0.18,
-    1.35,
-    0,
-    glass
-  );
+ // Wheels
+ for(const x of [-1.08,1.08]){
+  for(const z of [-1.42,1.42]){
+   const wheel=new THREE.Mesh(
+    new THREE.CylinderGeometry(.43,.43,.28,32),rubber
+   );
+   wheel.rotation.z=Math.PI/2;
+   wheel.position.set(x,.47,z);
+   wheel.castShadow=true;
+   carGroup.add(wheel);
 
-  // Bonnet
-  box(group, 1.05, 0.16, 1.65, length * 0.32, 1.08, 0, paint);
-
-  // Rear section
-  box(group, 0.65, 0.15, 1.62, -length * 0.38, 1.08, 0, paint);
-
-  // Front grille
-  const grille = new THREE.MeshStandardMaterial({
-    color: 0x080a0d,
-    metalness: 0.5
-  });
-
-  box(group, 0.07, 0.28, 0.65, length / 2 + 0.02, 0.78, 0, grille);
-
-  // Headlights
-  const lights = new THREE.MeshStandardMaterial({
-    color: 0xffffff,
-    emissive: 0x8dbdff,
-    emissiveIntensity: 2
-  });
-
-  box(group, 0.08, 0.15, 0.4, length / 2, 1.0, -0.55, lights);
-  box(group, 0.08, 0.15, 0.4, length / 2, 1.0, 0.55, lights);
-
-  // Wheels
-  for (const x of [-length * 0.32, length * 0.32]) {
-    for (const z of [-0.88, 0.88]) {
-
-      const wheel = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.42, 0.42, 0.24, 32),
-        rubber
-      );
-
-      wheel.rotation.x = Math.PI / 2;
-      wheel.position.set(x, 0.52, z);
-      wheel.castShadow = true;
-      group.add(wheel);
-
-      const rim = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.22, 0.22, 0.25, 24),
-        rimMaterial
-      );
-
-      rim.rotation.x = Math.PI / 2;
-      rim.position.set(x, 0.52, z);
-      group.add(rim);
-    }
+   const hub=new THREE.Mesh(
+    new THREE.CylinderGeometry(.21,.21,.3,24),metal
+   );
+   hub.rotation.z=Math.PI/2;
+   hub.position.copy(wheel.position);
+   carGroup.add(hub);
   }
+ }
 
-  // Rear lights
-  const rearLights = new THREE.MeshStandardMaterial({
-    color: 0xff172c,
-    emissive: 0x8c0010,
-    emissiveIntensity: 1.5
-  });
+ // Mirrors
+ box(carGroup,.18,.16,.3,paint,-1.03,1.28,.55);
+ box(carGroup,.18,.16,.3,paint,1.03,1.28,.55);
 
-  box(group, 0.07, 0.15, 0.35, -length / 2, 1.0, -0.55, rearLights);
-  box(group, 0.07, 0.15, 0.35, -length / 2, 1.0, 0.55, rearLights);
-
-  return group;
+ // Sports spoiler
+ if(isSport){
+  box(carGroup,1.6,.09,.38,paint,0,1.45,-1.95);
+  box(carGroup,.1,.4,.12,paint,-.6,1.25,-1.95);
+  box(carGroup,.1,.4,.12,paint,.6,1.25,-1.95);
+ }
 }
 
-function showCar(id) {
-  if (carGroup) {
-    scene.remove(carGroup);
-  }
+function resize(){
+ const w=viewer.clientWidth;
+ const h=viewer.clientHeight;
+ if(!w||!h)return;
+ camera.aspect=w/h;
+ camera.updateProjectionMatrix();
+ renderer.setSize(w,h,false);
+}
+new ResizeObserver(resize).observe(viewer);
+resize();
 
-  carGroup = makeCar(cars[id]);
-  scene.add(carGroup);
+function updateWallet(){
+ document.getElementById('coins').textContent=coins;
+ localStorage.setItem('ebCoins',coins);
 }
 
-// GARAGE DECORATION
-for (let i = 0; i < 4; i++) {
-  const lightStrip = new THREE.Mesh(
-    new THREE.BoxGeometry(0.07, 0.04, 12),
-    new THREE.MeshBasicMaterial({ color: 0x168cff })
-  );
+function showCar(id){
+ selected=id;
+ const car=cars.find(c=>c.id===id);
+ buildCar(car);
 
-  lightStrip.position.set(-8 + i * 5, 0.04, -5);
-  scene.add(lightStrip);
+ document.getElementById('carName').textContent=car.name;
+ document.getElementById('carDescription').textContent=car.description;
+ document.getElementById('carPrice').textContent=car.price===0?'FREE':'🪙 '+car.price;
+ document.getElementById('carSpeed').textContent=car.speed+' KM/H';
+ document.getElementById('carPower').textContent=car.power+' HP';
+ document.getElementById('carType').textContent=car.type;
+ document.getElementById('carStatus').textContent=owned.includes(id)?'OWNED':'LOCKED';
+
+ const button=document.getElementById('buyButton');
+ button.textContent=owned.includes(id)?'SELECTED':'BUY CAR';
+ button.disabled=owned.includes(id);
+ button.style.opacity=owned.includes(id)?'.5':'1';
+
+ document.querySelectorAll('.car-card').forEach(el=>{
+  el.classList.toggle('selected',el.dataset.id===id);
+ });
 }
 
-// UI
-const coinsElement = document.getElementById("coins");
-const carName = document.getElementById("carName");
-const carDescription = document.getElementById("carDescription");
-const buyButton = document.getElementById("buyButton");
-
-function updateUI() {
-  coinsElement.textContent = coins;
-
-  carName.textContent = cars[selected].name;
-
-  carDescription.textContent = owned.includes(selected)
-    ? "OWNED • READY TO DRIVE"
-    : cars[selected].description + " • " + cars[selected].price + " coins";
-
-  buyButton.textContent = owned.includes(selected)
-    ? "VEHICLE OWNED"
-    : "UNLOCK FOR " + cars[selected].price + " COINS";
-
-  buyButton.disabled = owned.includes(selected);
-
-  document.querySelectorAll(".vehicle-card").forEach(button => {
-    button.classList.toggle(
-      "active",
-      button.dataset.car === selected
-    );
-  });
+function renderCars(){
+ document.getElementById('carList').innerHTML='';
+ cars.forEach(car=>{
+  const card=document.createElement('div');
+  card.className='car-card';
+  card.dataset.id=car.id;
+  card.innerHTML=`
+   <div class="car-icon">${car.icon}</div>
+   <h3>${car.name}</h3>
+   <p>${car.type} · ${car.speed} KM/H</p>
+   <strong>${owned.includes(car.id)?'OWNED':car.price===0?'FREE':'🪙 '+car.price}</strong>
+  `;
+  card.addEventListener('click',()=>showCar(car.id));
+  document.getElementById('carList').appendChild(card);
+ });
 }
 
-// SELECT VEHICLES
-document.querySelectorAll(".vehicle-card").forEach(button => {
-  button.addEventListener("click", () => {
-    const id = button.dataset.car;
+document.getElementById('buyButton').addEventListener('click',()=>{
+ const car=cars.find(c=>c.id===selected);
+ if(owned.includes(selected))return;
 
-    selected = id;
-    showCar(id);
-    updateUI();
-  });
+ if(coins<car.price){
+  alert('You do not have enough coins!');
+  return;
+ }
+
+ coins-=car.price;
+ owned.push(selected);
+ localStorage.setItem('ebOwned',JSON.stringify(owned));
+ updateWallet();
+ renderCars();
+ showCar(selected);
+ alert('Congratulations! You own '+car.name+'!');
 });
 
-// UNLOCK VEHICLES
-buyButton.addEventListener("click", () => {
-  const car = cars[selected];
+window.enterCar=()=>{
+ if(!owned.includes(selected)){
+  alert('Buy this car first!');
+  return;
+ }
+ localStorage.setItem('ebSelectedCar',selected);
+ location.href='drive.html';
+};
 
-  if (owned.includes(selected)) {
-    return;
-  }
-
-  if (coins < car.price) {
-    alert("Not enough coins!");
-    return;
-  }
-
-  coins -= car.price;
-  owned.push(selected);
-
-  localStorage.setItem("ebCoins", coins);
-  localStorage.setItem("ebOwnedCars", JSON.stringify(owned));
-
-  updateUI();
-
-  alert(car.name + " unlocked!");
-});
-
-// ENTER CAR
-document.getElementById("enterButton").addEventListener("click", () => {
-  if (!owned.includes(selected)) {
-    alert("Unlock this vehicle first!");
-    return;
-  }
-
-  alert(
-    cars[selected].name +
-    " selected! Driving mode will be connected in the next phase."
-  );
-});
-
-// ANIMATION
-const clock = new THREE.Clock();
-
-function animate() {
-  requestAnimationFrame(animate);
-
-  const elapsed = clock.getElapsedTime();
-
-  if (carGroup) {
-    carGroup.position.y = 0.05 + Math.sin(elapsed * 1.3) * 0.025;
-  }
-
-  platform.rotation.y = elapsed * 0.06;
-
-  controls.update();
-  renderer.render(scene, camera);
+function animate(){
+ requestAnimationFrame(animate);
+ carGroup.rotation.y+=.002;
+ controls.update();
+ renderer.render(scene,camera);
 }
-
-showCar("bmw");
-updateUI();
+updateWallet();
+renderCars();
+showCar('bmw');
 animate();
-
-// RESIZE
-window.addEventListener("resize", () => {
-  const width = canvas.clientWidth;
-  const height = canvas.clientHeight;
-
-  camera.aspect = width / height;
-  camera.updateProjectionMatrix();
-
-  renderer.setSize(width, height);
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
-});
-
 </script>
-
 </body>
 </html>
