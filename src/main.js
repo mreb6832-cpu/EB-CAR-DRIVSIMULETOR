@@ -50,7 +50,7 @@ document.querySelectorAll(".control-option").forEach((button) => {
   });
 });
 
-// Basic PlayStation / gamepad detection
+// PlayStation / gamepad detection
 function detectGamepad() {
   const connected = navigator.getGamepads
     ? Array.from(navigator.getGamepads()).some((pad) => pad !== null)
@@ -75,7 +75,7 @@ window.addEventListener("gamepaddisconnected", () => {
     "Controller disconnected.";
 });
 
-// Keyboard input test
+// Keyboard input
 window.addEventListener("keydown", (event) => {
   const allowedKeys = [
     "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight",
