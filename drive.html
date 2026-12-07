@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -58,7 +57,7 @@ button:active{background:#18b8ff}
   <button onclick="location.href='garage.html'">GARAGE</button>
  </div>
 
- <div id="message" class="panel">Welcome! Start driving.</div>
+ <div id="message" class="panel">Welcome! Connect PS4/PS5 controller or use keyboard/touch controls.</div>
  <canvas id="map" width="110" height="110"></canvas>
 
  <div id="speed" class="panel">
@@ -119,6 +118,7 @@ function box(w,h,d,mat,x,y,z){
  m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;
  scene.add(m);return m;
 }
+
 function makeRoad(x,z,w,d){
  box(w,.12,d,asphalt,x,.05,z);
  if(w>d){
@@ -127,6 +127,7 @@ function makeRoad(x,z,w,d){
   for(let i=-d/2+5;i<d/2;i+=12)box(.18,.025,4,white,x,.12,z+i);
  }
 }
+
 box(1000,.5,1000,grass,0,-.5,0);
 makeRoad(0,0,18,800);
 makeRoad(0,0,800,18);
@@ -144,6 +145,7 @@ for(let i=0;i<80;i++){
  for(let y=2;y<h-1;y+=4)
   box(1.3,1.2,.08,glass,x,y,z-9.1);
 }
+
 for(let i=0;i<160;i++){
  const x=(Math.random()-.5)*850;
  const z=(Math.random()-.5)*850;
@@ -164,6 +166,7 @@ function carPart(w,h,d,mat,x,y,z){
  const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);
  m.position.set(x,y,z);m.castShadow=true;car.add(m);return m;
 }
+
 carPart(2.2,.65,4.5,paint,0,0,0);
 carPart(1.8,.85,2.2,glass,0,.68,-.25);
 carPart(2,.15,1,paint,0,.4,-1.65);
@@ -175,6 +178,7 @@ for(const x of [-1.12,1.12]){
   wheel.rotation.z=Math.PI/2;wheel.position.set(x,-.18,z);car.add(wheel);wheels.push(wheel);
  }
 }
+
 const headlights=[];
 for(const x of [-.7,.7]){
  const lamp=new THREE.Mesh(new THREE.BoxGeometry(.4,.2,.08),
@@ -227,6 +231,7 @@ for(let i=0;i<10;i++){
 let weather=0,night=false,lightsOn=false,cameraMode=0;
 const weatherNames=["SUNNY","RAIN","FOG"];
 const rain=new THREE.Group();scene.add(rain);
+
 for(let i=0;i<200;i++){
  const points=[
   new THREE.Vector3((Math.random()-.5)*90,Math.random()*35,Math.random()*-90),
@@ -251,16 +256,19 @@ window.changeWeather=()=>{
  }
  document.getElementById("message").textContent=weatherNames[weather];
 };
+
 window.changeTime=()=>{
  night=!night;
  sun.intensity=night?.15:2;
  scene.background.set(night?0x081326:0x87ceeb);
  scene.fog.color.set(night?0x101a2b:0x87ceeb);
 };
+
 window.toggleLights=()=>{
  lightsOn=!lightsOn;
  headlights.forEach(m=>m.emissive.set(lightsOn?0xffffaa:0x000000));
 };
+
 window.changeCamera=()=>cameraMode=(cameraMode+1)%2;
 
 // Gearbox and driving
@@ -268,6 +276,65 @@ const keys={};
 let gear="P",speed=0,steer=0,fuel=100,damage=0;
 let verticalVelocity=0,engineOn=true;
 let suspension=0;
+
+// PlayStation / standard browser Gamepad support
+let activeGamepadIndex=null;
+let previousPadButtons=[];
+let gamepadStatus="No controller connected";
+
+addEventListener("gamepadconnected",e=>{
+ activeGamepadIndex=e.gamepad.index;
+ gamepadStatus="Controller connected";
+ document.getElementById("message").textContent="Controller connected — press Triangle for Drive";
+});
+
+addEventListener("gamepaddisconnected",e=>{
+ if(activeGamepadIndex===e.gamepad.index)activeGamepadIndex=null;
+ previousPadButtons=[];
+ gamepadStatus="Controller disconnected";
+ document.getElementById("message").textContent=gamepadStatus;
+});
+
+function readGamepad(){
+ const pads=navigator.getGamepads?navigator.getGamepads():[];
+ let pad=activeGamepadIndex!==null?pads[activeGamepadIndex]:null;
+ if(!pad)pad=Array.from(pads).find(p=>p&&p.connected);
+ if(!pad)return {steer:0,throttle:0,brake:0,hand:false};
+
+ activeGamepadIndex=pad.index;
+ const axis0=pad.axes[0]||0;
+ const deadzone=.14;
+ const steer=Math.abs(axis0)<deadzone?0:THREE.MathUtils.clamp(axis0,-1,1);
+
+ const buttonValue=i=>{
+  const b=pad.buttons[i];
+  return b?(typeof b.value==="number"?b.value:(b.pressed?1:0)):0;
+ };
+
+ const pressed=i=>buttonValue(i)>.55;
+ const justPressed=i=>pressed(i)&&!previousPadButtons[i];
+ const buttonStates=pad.buttons.map(b=>!!(b&&(b.pressed||b.value>.55)));
+
+ // Standard mapping:
+ // Cross=0, Circle=1, Square=2, Triangle=3
+ // L1=4, R1=5, L2=6, R2=7, Options=9.
+ if(justPressed(3))setGear("D");
+ if(justPressed(2))setGear("R");
+ if(justPressed(1))setGear("N");
+ if(justPressed(0))setGear("P");
+ if(justPressed(5))changeCamera();
+ if(justPressed(9))toggleLights();
+
+ previousPadButtons=buttonStates;
+ gamepadStatus="PlayStation controller connected";
+
+ return {
+  steer,
+  throttle:buttonValue(7),
+  brake:buttonValue(6),
+  hand:pressed(4)
+ };
+}
 
 window.setGear=(g)=>{
  if(Math.abs(speed)>2){
@@ -290,6 +357,7 @@ addEventListener("keydown",e=>{
  if(k==="n")setGear("N");
  if(k==="d")setGear("D");
 });
+
 addEventListener("keyup",e=>keys[e.key.toLowerCase()]=false);
 
 function hold(id,key){
@@ -298,7 +366,11 @@ function hold(id,key){
  for(const ev of ["pointerup","pointerleave","pointercancel"])
   el.addEventListener(ev,()=>keys[key]=false);
 }
-hold("gas","w");hold("brake","s");hold("left","a");hold("right","d");hold("hand"," ");
+hold("gas","w");
+hold("brake","s");
+hold("left","a");
+hold("right","d");
+hold("hand"," ");
 
 function horn(){
  try{
@@ -308,30 +380,40 @@ function horn(){
   osc.start();osc.stop(ctx.currentTime+.3);
  }catch(e){}
 }
+
 let last=performance.now();
 
 function update(dt){
- const forward=keys.w||keys.arrowup;
- const backward=keys.s||keys.arrowdown;
+ const pad=readGamepad();
+
+ const forward=keys.w||keys.arrowup||pad.throttle>.15;
+ const backward=keys.s||keys.arrowdown||pad.brake>.15;
  const left=keys.a||keys.arrowleft;
  const right=keys.d||keys.arrowright;
- const hand=keys[" "];
+ const hand=keys[" "]||pad.hand;
 
- const accelerating=forward&&gear==="D"&&fuel>0&&engineOn;
- const reversing=backward&&gear==="R"&&fuel>0&&engineOn;
- if(accelerating)speed+=15*dt;
- else if(reversing)speed-=10*dt;
- else if(backward&&gear==="D")speed-=24*dt;
- else if(forward&&gear==="R")speed+=20*dt;
+ const throttle=Math.max(pad.throttle,forward?1:0);
+ const brake=Math.max(pad.brake,backward?1:0);
+
+ const accelerating=throttle>.15&&gear==="D"&&fuel>0&&engineOn;
+ const reversing=throttle>.15&&gear==="R"&&fuel>0&&engineOn;
+
+ if(accelerating)speed+=15*throttle*dt;
+ else if(reversing)speed-=10*throttle*dt;
+ else if(brake>.15&&gear==="D")speed-=24*brake*dt;
+ else if(brake>.15&&gear==="R")speed+=20*brake*dt;
  else speed*=Math.pow(.985,dt*60);
 
  if(gear==="P"||gear==="N")speed*=Math.pow(.9,dt*60);
  if(hand)speed*=Math.pow(.82,dt*60);
- if(backward&&gear!=="R")speed*=Math.pow(.9,dt*60);
+ if(brake>.15&&gear!=="R"&&gear!=="D")speed*=Math.pow(.9,dt*60);
+
  speed=THREE.MathUtils.clamp(speed,-24,145);
 
- const steeringInput=(right?1:0)-(left?1:0);
+ const keyboardSteer=(right?1:0)-(left?1:0);
+ const steeringInput=Math.abs(pad.steer)>.01?pad.steer:keyboardSteer;
  steer=THREE.MathUtils.lerp(steer,steeringInput,.12);
+
  const grip=1-Math.min(Math.abs(speed)/190,.55);
  car.rotation.y+=steer*speed*.0008*grip;
 
@@ -343,7 +425,8 @@ function update(dt){
  for(const o of obstacles){
   if(Math.abs(car.position.x-o.x)<o.w/2+1.1 &&
      Math.abs(car.position.z-o.z)<o.d/2+2){
-   car.position.x=oldX;car.position.z=oldZ;
+   car.position.x=oldX;
+   car.position.z=oldZ;
    speed*=-.2;
    damage=Math.min(100,damage+Math.abs(speed)*.025);
    break;
@@ -368,6 +451,7 @@ function update(dt){
  car.rotation.z=THREE.MathUtils.lerp(car.rotation.z,-steer*speed*.0004,.08);
 
  wheels.forEach(w=>w.rotation.x-=speed*dt*1.5);
+
  fuel=Math.max(0,fuel-Math.abs(speed)*dt*.00012);
  if(fuel===0)engineOn=false;
 
@@ -383,6 +467,7 @@ function update(dt){
  document.getElementById("fuel").textContent=Math.round(fuel);
  document.getElementById("damage").textContent=Math.round(damage);
  document.getElementById("gear").textContent=gear;
+
  if(fuel===0)document.getElementById("message").textContent="Out of fuel!";
  else if(gear==="P")document.getElementById("message").textContent="Parked";
  else if(Math.abs(speed)<1)document.getElementById("message").textContent="Ready to drive";
@@ -404,15 +489,22 @@ function drawMap(){
  const c=document.getElementById("map"),ctx=c.getContext("2d");
  ctx.fillStyle="#183a2b";ctx.fillRect(0,0,110,110);
  ctx.strokeStyle="#858b91";ctx.lineWidth=7;
- ctx.beginPath();ctx.moveTo(55,0);ctx.lineTo(55,110);ctx.moveTo(0,55);ctx.lineTo(110,55);ctx.stroke();
- ctx.fillStyle="#ff4040";ctx.beginPath();ctx.arc(55,55,5,0,Math.PI*2);ctx.fill();
+ ctx.beginPath();
+ ctx.moveTo(55,0);ctx.lineTo(55,110);
+ ctx.moveTo(0,55);ctx.lineTo(110,55);
+ ctx.stroke();
+ ctx.fillStyle="#ff4040";
+ ctx.beginPath();ctx.arc(55,55,5,0,Math.PI*2);ctx.fill();
  ctx.fillStyle="white";ctx.font="9px Arial";ctx.fillText("YOU",62,53);
 }
 
 function animate(now){
  requestAnimationFrame(animate);
- const dt=Math.min((now-last)/1000,.04);last=now;
- update(dt);updateCamera();drawMap();
+ const dt=Math.min((now-last)/1000,.04);
+ last=now;
+ update(dt);
+ updateCamera();
+ drawMap();
  renderer.render(scene,camera);
 }
 requestAnimationFrame(animate);
