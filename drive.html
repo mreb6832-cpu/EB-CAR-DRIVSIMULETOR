@@ -3,39 +3,42 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>EB CAR DRIVSIMULETOR - Open World</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>EB CAR DRIVSIMULETOR - Ultimate Driving</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;overflow:hidden;background:#101820;color:white;font-family:Arial,sans-serif}
+body{margin:0;overflow:hidden;background:#101820;color:white;font-family:Arial}
 canvas{display:block}
 #hud{position:fixed;inset:0;pointer-events:none}
 .panel{background:#071521d9;border:1px solid #42b9ff66;border-radius:12px;padding:10px}
-#top{position:absolute;top:12px;left:12px;display:flex;gap:8px;flex-wrap:wrap}
-#speed{position:absolute;right:15px;bottom:15px;text-align:center;min-width:120px}
+#top{position:absolute;top:10px;left:10px;display:flex;gap:7px;flex-wrap:wrap;font-size:12px}
+#menu{position:absolute;top:10px;right:10px;display:flex;gap:6px;pointer-events:auto;flex-wrap:wrap;justify-content:end;max-width:60%}
+button{pointer-events:auto;background:#087fbd;color:white;border:1px solid #65caff;border-radius:9px;padding:10px 12px;font-weight:bold}
+button:active{background:#18b8ff}
+#speed{position:absolute;right:14px;bottom:15px;min-width:125px;text-align:center}
 #speed strong{font-size:38px;color:#42c8ff}
 #gear{font-size:20px;color:#ffe36a}
-#controls{position:absolute;bottom:18px;left:15px;right:15px;display:flex;justify-content:space-between;align-items:end}
-button{pointer-events:auto;background:#087fbd;color:white;border:1px solid #65caff;border-radius:9px;padding:11px 14px;font-weight:bold}
-button:active{background:#16b5ff}
-#driveControls{display:flex;gap:9px;align-items:end}
-.control{width:65px;height:65px;border-radius:50%;font-size:12px;background:#102e48dd}
+#controls{position:absolute;bottom:15px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:end;pointer-events:none}
+#steer,#pedals{display:flex;gap:8px;pointer-events:auto}
+.control{width:62px;height:62px;border-radius:50%;font-size:12px;background:#102e48e8;touch-action:none}
 #gas{background:#087fbd}
 #brake{background:#a52c37}
-#steer{display:flex;gap:8px}
-#steer button{width:58px;height:58px;border-radius:50%;font-size:22px}
-#message{position:absolute;top:80px;left:50%;transform:translateX(-50%);text-align:center}
-#menu{position:fixed;top:12px;right:12px;display:flex;gap:6px;flex-wrap:wrap;justify-content:end;max-width:65%}
-#map{position:absolute;top:90px;right:12px;width:125px;height:125px;background:#071521cc;border:1px solid #52caff;border-radius:10px}
-#help{position:absolute;bottom:105px;left:15px;font-size:11px;color:#d4eaff}
+#gearbox{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);pointer-events:auto;display:flex;gap:5px}
+#gearbox button{padding:9px 12px}
+#message{position:absolute;top:70px;left:50%;transform:translateX(-50%);text-align:center;white-space:nowrap;font-size:12px}
+#map{position:absolute;right:12px;top:75px;width:110px;height:110px;background:#071521dd;border-radius:10px;border:1px solid #42b9ff}
 @media(max-width:600px){
- #top{font-size:11px;max-width:65%}
- #menu{top:auto;bottom:100px;right:8px;max-width:55%}
- #menu button{padding:7px;font-size:10px}
- #map{width:90px;height:90px;top:95px}
- #speed{bottom:100px;right:10px}
- #speed strong{font-size:29px}
- #help{display:none}
+ #top{max-width:65%;font-size:10px}
+ #menu{top:auto;bottom:95px;right:7px;max-width:55%}
+ #menu button{font-size:9px;padding:7px}
+ #speed{bottom:105px;right:8px;min-width:90px}
+ #speed strong{font-size:28px}
+ #controls{bottom:12px}
+ .control{width:55px;height:55px;font-size:10px}
+ #gearbox{bottom:77px;left:50%;gap:3px}
+ #gearbox button{padding:7px 9px;font-size:11px}
+ #map{width:82px;height:82px;top:88px}
+ #message{top:60px;font-size:10px}
 }
 </style>
 </head>
@@ -43,40 +46,44 @@ button:active{background:#16b5ff}
 <div id="hud">
  <div id="top">
   <div class="panel">EB CAR DRIVSIMULETOR</div>
-  <div class="panel">Fuel: <span id="fuel">100</span>%</div>
-  <div class="panel">Weather: <span id="weatherLabel">Sunny</span></div>
-  <div class="panel">Time: <span id="timeLabel">Day</span></div>
+  <div class="panel">FUEL: <span id="fuel">100</span>%</div>
+  <div class="panel">DAMAGE: <span id="damage">0</span>%</div>
  </div>
 
  <div id="menu">
-  <button onclick="changeWeather()">WEATHER</button>
-  <button onclick="changeTime()">DAY/NIGHT</button>
   <button onclick="changeCamera()">CAMERA</button>
   <button onclick="toggleLights()">LIGHTS</button>
-  <button onclick="toggleMap()">MAP</button>
+  <button onclick="changeWeather()">WEATHER</button>
+  <button onclick="changeTime()">DAY/NIGHT</button>
+  <button onclick="location.href='garage.html'">GARAGE</button>
  </div>
 
- <div id="message" class="panel">Explore the open world!</div>
-
- <canvas id="map" width="125" height="125"></canvas>
+ <div id="message" class="panel">Welcome! Start driving.</div>
+ <canvas id="map" width="110" height="110"></canvas>
 
  <div id="speed" class="panel">
   <strong id="speedValue">0</strong>
   <div>KM/H</div>
-  <div id="gear">D</div>
+  <div id="gear">P</div>
   <div style="font-size:11px">RPM <span id="rpm">800</span></div>
  </div>
 
- <div id="help">Keyboard: W/S drive · A/D steer · C camera · H horn · L lights · Space handbrake</div>
+ <div id="gearbox">
+  <button onclick="setGear('P')">P</button>
+  <button onclick="setGear('R')">R</button>
+  <button onclick="setGear('N')">N</button>
+  <button onclick="setGear('D')">D</button>
+ </div>
 
  <div id="controls">
   <div id="steer">
    <button id="left" class="control">◀</button>
    <button id="right" class="control">▶</button>
   </div>
-  <div id="driveControls">
+  <div id="pedals">
    <button id="brake" class="control">BRAKE</button>
    <button id="gas" class="control">GAS</button>
+   <button id="hand" class="control">HANDBRAKE</button>
   </div>
  </div>
 </div>
@@ -86,410 +93,320 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
 
 const scene=new THREE.Scene();
 scene.background=new THREE.Color(0x87ceeb);
-scene.fog=new THREE.Fog(0x87ceeb,120,650);
+scene.fog=new THREE.Fog(0x87ceeb,100,550);
 
-const camera=new THREE.PerspectiveCamera(65,innerWidth/innerHeight,.1,1200);
-camera.position.set(0,6,12);
-
+const camera=new THREE.PerspectiveCamera(65,innerWidth/innerHeight,.1,1000);
 const renderer=new THREE.WebGLRenderer({antialias:true});
 renderer.setSize(innerWidth,innerHeight);
-renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
 renderer.shadowMap.enabled=true;
-renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 document.body.appendChild(renderer.domElement);
 
-const hemi=new THREE.HemisphereLight(0xffffff,0x405040,2);
-scene.add(hemi);
-const sun=new THREE.DirectionalLight(0xffffff,2.1);
+scene.add(new THREE.HemisphereLight(0xffffff,0x405040,1.8));
+const sun=new THREE.DirectionalLight(0xffffff,2);
 sun.position.set(-80,120,60);
 sun.castShadow=true;
 sun.shadow.mapSize.set(1024,1024);
 scene.add(sun);
 
-const mat=(color,roughness=.85)=>new THREE.MeshStandardMaterial({color,roughness});
-const grass=mat(0x477b3c),road=mat(0x292d32),line=mat(0xf4f0d7);
-const concrete=mat(0x777b7e),windowMat=mat(0x6da9c9),roofMat=mat(0x343b45);
-const white=mat(0xffffff),black=mat(0x101318),treeMat=mat(0x276333);
-const trunkMat=mat(0x60452e);
+const material=(color,roughness=.85)=>new THREE.MeshStandardMaterial({color,roughness});
+const grass=material(0x477b3c),asphalt=material(0x292d32),white=material(0xffffff);
+const buildingMat=material(0xc5c1b6),glass=material(0x6da9c9);
+const trunk=material(0x60452e),leaves=material(0x276333);
 
-function box(w,h,d,material,x,y,z,shadows=true){
- const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);
- m.position.set(x,y,z);
- m.castShadow=shadows;m.receiveShadow=true;scene.add(m);return m;
+function box(w,h,d,mat,x,y,z){
+ const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);
+ m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;
+ scene.add(m);return m;
 }
-function cylinder(r1,r2,h,material,x,y,z,segments=12){
- const m=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,h,segments),material);
- m.position.set(x,y,z);m.castShadow=true;scene.add(m);return m;
-}
-
-// WORLD GROUND
-box(1200,.5,1200,grass,0,-.5,0,false);
-
-// Roads
 function makeRoad(x,z,w,d){
- box(w,.12,d,road,x,.05,z,false);
+ box(w,.12,d,asphalt,x,.05,z);
  if(w>d){
-  for(let i=-Math.floor(w/2)+5;i<w/2;i+=12)
-   box(4,.025,.18,line,x+i,.12,z,false);
+  for(let i=-w/2+5;i<w/2;i+=12)box(4,.025,.18,white,x+i,.12,z);
  }else{
-  for(let i=-Math.floor(d/2)+5;i<d/2;i+=12)
-   box(.18,.025,4,line,x,.12,z+i,false);
+  for(let i=-d/2+5;i<d/2;i+=12)box(.18,.025,4,white,x,.12,z+i);
  }
 }
-makeRoad(0,0,18,900);
-makeRoad(0,0,900,18);
+box(1000,.5,1000,grass,0,-.5,0);
+makeRoad(0,0,18,800);
+makeRoad(0,0,800,18);
 makeRoad(120,0,14,700);
 makeRoad(-120,0,14,700);
 makeRoad(0,130,600,14);
 makeRoad(0,-130,600,14);
-makeRoad(0,270,500,18);
 
-// Sidewalks
-for(const x of [-11,11,-129,-111,111,129]){
- box(3,.18,850,concrete,x,.08,0,false);
+for(let i=0;i<80;i++){
+ const x=(Math.random()-.5)*650;
+ const z=(Math.random()-.5)*650;
+ if(Math.abs(x)<20||Math.abs(z)<20)continue;
+ const h=10+Math.random()*22;
+ box(18,h,18,buildingMat,x,h/2,z);
+ for(let y=2;y<h-1;y+=4)
+  box(1.3,1.2,.08,glass,x,y,z-9.1);
 }
-for(const z of [-11,11,121,139,-139,-121]){
- box(850,.18,3,concrete,0,.08,z,false);
-}
-
-// Buildings
-function building(x,z,w,d,h,color,kind="building"){
- const wall=mat(color);
- box(w,h,d,wall,x,h/2,z);
- box(w+1,.6,d+1,roofMat,x,h+.3,z);
- for(let y=2;y<h-1;y+=3){
-  for(let xx=-w/2+1;xx<w/2-1;xx+=3){
-   box(1.35,1.3,.09,windowMat,x+xx,y,z-d/2-.06,false);
-   box(.09,1.3,1.35,windowMat,x-w/2-.06,y,z+xx,false);
-  }
- }
- if(kind==="hospital"){
-  box(w*.55,1,.15,white,x,h*.65,z-d/2-.12);
-  box(.35,2,.15,mat(0xd52f39),x,h*.65,z-d/2-.2);
-  box(1.2,.35,.15,mat(0xd52f39),x,h*.65,z-d/2-.2);
- }
- if(kind==="shop"){
-  box(w*.6,1.3,.12,mat(0x16a7d8),x,1.4,z-d/2-.12);
- }
-}
-const colors=[0xd5c4a4,0xb7c5d0,0xd4d7b8,0xb6a5a0,0xd7d1c5,0xaabbd0];
-
-// City blocks
-for(let x=-260;x<=260;x+=45){
- for(let z=-250;z<=250;z+=48){
-  if(Math.abs(x)<35||Math.abs(z)<35)continue;
-  const h=12+Math.random()*25;
-  building(x+(Math.random()*8-4),z+(Math.random()*8-4),
-   18+Math.random()*10,18+Math.random()*9,h,
-   colors[Math.floor(Math.random()*colors.length)]);
- }
+for(let i=0;i<160;i++){
+ const x=(Math.random()-.5)*850;
+ const z=(Math.random()-.5)*850;
+ if(Math.abs(x)<20||Math.abs(z)<20)continue;
+ box(.5,3,.5,trunk,x,1.5,z);
+ const crown=new THREE.Mesh(new THREE.ConeGeometry(2.2,5,8),leaves);
+ crown.position.set(x,5,z);scene.add(crown);
 }
 
-// Important places
-building(45,48,30,25,15,0xe4e8eb,"hospital");
-building(-50,48,25,22,10,0xd9c7a2,"shop");
-building(50,-55,25,22,12,0xb5c6d5,"shop");
-building(-55,-55,35,28,8,0xc3b7a4,"building");
-
-// Parking area
-box(65,.1,50,concrete,80,.08,70,false);
-for(let x=55;x<110;x+=8){
- box(.15,.03,5,white,x,.15,70,false);
-}
-
-// Trees
-function tree(x,z,size=1){
- cylinder(.35*size,.5*size,4*size,trunkMat,x,2*size,z,8);
- const crown=new THREE.Mesh(new THREE.ConeGeometry(2.2*size,5*size,8),treeMat);
- crown.position.set(x,5*size,z);crown.castShadow=true;scene.add(crown);
- const crown2=new THREE.Mesh(new THREE.SphereGeometry(1.6*size,8,7),treeMat);
- crown2.position.set(x,6*size,z);scene.add(crown2);
-}
-for(let i=0;i<180;i++){
- const x=(Math.random()-.5)*800;
- const z=(Math.random()-.5)*800;
- if(Math.abs(x)<18||Math.abs(z)<18)continue;
- if(Math.abs(x-120)<12||Math.abs(x+120)<12)continue;
- tree(x,z,.7+Math.random()*.7);
-}
-
-// Countryside and mountains
-for(let i=0;i<35;i++){
- const x=(Math.random()-.5)*950;
- const z=-420-Math.random()*180;
- const mountain=new THREE.Mesh(
-  new THREE.ConeGeometry(18+Math.random()*28,35+Math.random()*50,7),
-  mat(0x526b59)
- );
- mountain.position.set(x,15,z);
- mountain.castShadow=true;scene.add(mountain);
-}
-for(let i=0;i<45;i++){
- const x=(Math.random()-.5)*700;
- const z=340+Math.random()*450;
- tree(x,z,1.2);
-}
-
-// Street lights
-for(let z=-300;z<350;z+=35){
- for(const x of [-13,13]){
-  cylinder(.12,.12,6,black,x,3,z,8);
-  box(2,.12,.5,mat(0xffedb5),x+(x<0?1:-1),6,z,false);
- }
-}
-
-// Traffic lights
-const trafficSignals=[];
-function signal(x,z){
- cylinder(.12,.12,7,black,x,3.5,z);
- box(.7,2,.5,black,x,6.2,z);
- const red=cylinder(.18,.18,.12,mat(0xff2525),x,6.8,z+.28);
- const yellow=cylinder(.18,.18,.12,mat(0xffd12a),x,6.2,z+.28);
- const green=cylinder(.18,.18,.12,mat(0x25db62),x,5.6,z+.28);
- trafficSignals.push({red,yellow,green});
-}
-signal(12,13);signal(-12,-13);
-
-// Player car
+// Player vehicle
 const car=new THREE.Group();
 scene.add(car);
-const selected=localStorage.getItem("ebSelectedCar")||"bmw";
-const paintColors={bmw:0xe9edf0,red:0xd72638,suv:0x15191e,blue:0x156cce,green:0x23814b,silver:0x9ca6ad};
-const carPaint=mat(paintColors[selected]||0xe9edf0,.35);
+const carId=localStorage.getItem("ebSelectedCar")||"bmw";
+const colors={bmw:0xe9edf0,red:0xd72638,suv:0x15191e,blue:0x156cce,green:0x23814b,silver:0x9ca6ad};
+const paint=material(colors[carId]||0xe9edf0,.3);
 
-box(2.2,.65,4.5,carPaint,0,0,0);
-const cabin= new THREE.Mesh(new THREE.BoxGeometry(1.8,.85,2.2),
- new THREE.MeshStandardMaterial({color:0x8db2c5,metalness:.2,roughness:.25}));
-cabin.position.set(0,.68,-.25);car.add(cabin);
-const hood=new THREE.Mesh(new THREE.BoxGeometry(2,.18,1.1),carPaint);
-hood.position.set(0,.4,-1.55);car.add(hood);
+function carPart(w,h,d,mat,x,y,z){
+ const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);
+ m.position.set(x,y,z);m.castShadow=true;car.add(m);return m;
+}
+carPart(2.2,.65,4.5,paint,0,0,0);
+carPart(1.8,.85,2.2,glass,0,.68,-.25);
+carPart(2,.15,1,paint,0,.4,-1.65);
 
 const wheels=[];
 for(const x of [-1.12,1.12]){
  for(const z of [-1.4,1.4]){
-  const wheel=new THREE.Mesh(new THREE.CylinderGeometry(.42,.42,.28,18),
-   mat(0x101010));
-  wheel.rotation.z=Math.PI/2;
-  wheel.position.set(x,-.18,z);
-  car.add(wheel);wheels.push(wheel);
+  const wheel=new THREE.Mesh(new THREE.CylinderGeometry(.42,.42,.28,18),material(0x101010));
+  wheel.rotation.z=Math.PI/2;wheel.position.set(x,-.18,z);car.add(wheel);wheels.push(wheel);
  }
 }
-const headMat=new THREE.MeshStandardMaterial({color:0xffffcc,emissive:0x000000});
+const headlights=[];
 for(const x of [-.7,.7]){
- const lamp=new THREE.Mesh(new THREE.BoxGeometry(.4,.2,.08),headMat);
- lamp.position.set(x,.12,-2.27);car.add(lamp);
+ const lamp=new THREE.Mesh(new THREE.BoxGeometry(.4,.2,.08),
+  new THREE.MeshStandardMaterial({color:0xffffff,emissive:0x000000}));
+ lamp.position.set(x,.12,-2.27);car.add(lamp);headlights.push(lamp.material);
 }
 car.position.set(0,.8,0);
 
-// Cockpit dashboard
-const dashboard=new THREE.Mesh(new THREE.BoxGeometry(1.8,.35,.5),black);
-dashboard.position.set(0,.35,-.65);car.add(dashboard);
-const steering=new THREE.Mesh(new THREE.TorusGeometry(.3,.045,8,20),black);
-steering.position.set(0,.6,-.65);car.add(steering);
-
-// Fuel station
-building(38,60,14,12,5,0xe5e5e5,"shop");
-for(let x of [32,40]){
- box(1,3,1,mat(0xd52e35),x,1.5,48);
- box(2,2,.2,white,x,3,48);
+// Roadside obstacles with simple collision boxes
+const obstacles=[];
+function obstacle(x,z,w,d,h=4){
+ box(w,h,d,buildingMat,x,h/2,z);
+ obstacles.push({x,z,w,d});
+}
+for(let x=-35;x<=35;x+=10){
+ obstacle(x,-45,6,6,5);
+}
+for(let z=-80;z<80;z+=20){
+ obstacle(28,z,5,5,4);
+ obstacle(-28,z,5,5,4);
 }
 
-// Weather system
-let weather=0;
-const weatherNames=["Sunny","Rain","Fog"];
-const rainGroup=new THREE.Group();scene.add(rainGroup);
-const rainMaterial=new THREE.LineBasicMaterial({color:0x9acfff,transparent:true,opacity:.65});
-for(let i=0;i<250;i++){
- const points=[
-  new THREE.Vector3((Math.random()-.5)*90,Math.random()*35,-Math.random()*90),
-  new THREE.Vector3((Math.random()-.5)*90,Math.random()*35-1,-Math.random()*90)
- ];
- const geo=new THREE.BufferGeometry().setFromPoints(points);
- rainGroup.add(new THREE.Line(geo,rainMaterial));
-}
-rainGroup.visible=false;
-
-let night=false;
-function changeWeather(){
- weather=(weather+1)%3;
- document.getElementById("weatherLabel").textContent=weatherNames[weather];
- rainGroup.visible=weather===1;
- if(weather===0){
-  scene.fog=new THREE.Fog(0x87ceeb,120,650);
-  scene.background=new THREE.Color(0x87ceeb);
- }else if(weather===1){
-  scene.fog=new THREE.Fog(0x657785,65,330);
-  scene.background=new THREE.Color(0x657785);
- }else{
-  scene.fog=new THREE.Fog(0xb7c0c5,12,115);
-  scene.background=new THREE.Color(0xb7c0c5);
- }
-}
-function changeTime(){
- night=!night;
- document.getElementById("timeLabel").textContent=night?"Night":"Day";
- scene.background=new THREE.Color(night?0x081326:0x87ceeb);
- scene.fog.color.set(night?0x101a2b:0x87ceeb);
- hemi.intensity=night?.35:2;
- sun.intensity=night?.15:2.1;
- headMat.emissive.set(night?0xffffaa:0x000000);
-}
-let lightsOn=false;
-function toggleLights(){
- lightsOn=!lightsOn;
- headMat.emissive.set(lightsOn?0xffffaa:0x000000);
-}
-let cameraMode=0;
-function changeCamera(){cameraMode=(cameraMode+1)%2;}
-let mapVisible=true;
-function toggleMap(){mapVisible=!mapVisible;document.getElementById("map").style.display=mapVisible?"block":"none";}
-
-// Traffic vehicles
+// Traffic
 const traffic=[];
-function makeTrafficCar(x,z,color){
+function makeTraffic(x,z,color){
  const g=new THREE.Group();
- const body=new THREE.Mesh(new THREE.BoxGeometry(1.8,.65,3.5),mat(color));
+ const body=new THREE.Mesh(new THREE.BoxGeometry(1.8,.65,3.5),material(color));
  body.position.y=.45;g.add(body);
- const top=new THREE.Mesh(new THREE.BoxGeometry(1.4,.65,1.6),windowMat);
- top.position.set(0,1,-.2);g.add(top);
- for(const wx of [-.95,.95])for(const wz of [-1,1]){
-  const w=new THREE.Mesh(new THREE.CylinderGeometry(.3,.3,.2,10),black);
-  w.rotation.z=Math.PI/2;w.position.set(wx,.2,wz);g.add(w);
- }
+ const roof=new THREE.Mesh(new THREE.BoxGeometry(1.4,.65,1.6),glass);
+ roof.position.y=1;g.add(roof);
  g.position.set(x,0,z);scene.add(g);
- traffic.push({g,speed:5+Math.random()*8});
+ traffic.push({g,speed:5+Math.random()*5});
 }
-for(let i=0;i<12;i++){
- makeTrafficCar(i%2===0?4:-4,-100+i*25, [0xdddddd,0x202020,0x1767b2,0xa52b32][i%4]);
-}
+for(let i=0;i<8;i++)makeTraffic(i%2?4:-4,-90+i*25,[0xdadada,0x202020,0x1767b2,0xa52b32][i%4]);
 
 // Pedestrians
-const people=[];
-for(let i=0;i<18;i++){
+const pedestrians=[];
+for(let i=0;i<10;i++){
  const g=new THREE.Group();
- const body=new THREE.Mesh(new THREE.CapsuleGeometry(.28,.8,4,7),mat(0x345d9b));
- body.position.y=.8;g.add(body);
- const head=new THREE.Mesh(new THREE.SphereGeometry(.22,8,8),mat(0xc58b63));
- head.position.y=1.5;g.add(head);
- g.position.set(i%2===0?14:-14,0,-150+i*18);
+ const body=new THREE.Mesh(new THREE.CapsuleGeometry(.25,.7,4,7),material(0x345d9b));
+ body.position.y=.7;g.add(body);
+ const head=new THREE.Mesh(new THREE.SphereGeometry(.2,8,8),material(0xc58b63));
+ head.position.y=1.35;g.add(head);
+ g.position.set(i%2?14:-14,0,-100+i*20);
  scene.add(g);
- people.push({g,origin:g.position.x,phase:Math.random()*6});
+ pedestrians.push({g,origin:g.position.x,phase:Math.random()*5});
 }
 
-// Controls
+// Weather
+let weather=0,night=false,lightsOn=false,cameraMode=0;
+const weatherNames=["SUNNY","RAIN","FOG"];
+const rain=new THREE.Group();scene.add(rain);
+for(let i=0;i<200;i++){
+ const points=[
+  new THREE.Vector3((Math.random()-.5)*90,Math.random()*35,Math.random()*-90),
+  new THREE.Vector3((Math.random()-.5)*90,Math.random()*35-1,Math.random()*-90)
+ ];
+ rain.add(new THREE.Line(
+  new THREE.BufferGeometry().setFromPoints(points),
+  new THREE.LineBasicMaterial({color:0x9acfff,transparent:true,opacity:.6})
+ ));
+}
+rain.visible=false;
+
+window.changeWeather=()=>{
+ weather=(weather+1)%3;
+ rain.visible=weather===1;
+ if(weather===0){
+  scene.background.set(0x87ceeb);scene.fog=new THREE.Fog(0x87ceeb,100,550);
+ }else if(weather===1){
+  scene.background.set(0x657785);scene.fog=new THREE.Fog(0x657785,50,300);
+ }else{
+  scene.background.set(0xb7c0c5);scene.fog=new THREE.Fog(0xb7c0c5,10,110);
+ }
+ document.getElementById("message").textContent=weatherNames[weather];
+};
+window.changeTime=()=>{
+ night=!night;
+ sun.intensity=night?.15:2;
+ scene.background.set(night?0x081326:0x87ceeb);
+ scene.fog.color.set(night?0x101a2b:0x87ceeb);
+};
+window.toggleLights=()=>{
+ lightsOn=!lightsOn;
+ headlights.forEach(m=>m.emissive.set(lightsOn?0xffffaa:0x000000));
+};
+window.changeCamera=()=>cameraMode=(cameraMode+1)%2;
+
+// Gearbox and driving
 const keys={};
+let gear="P",speed=0,steer=0,fuel=100,damage=0;
+let verticalVelocity=0,engineOn=true;
+let suspension=0;
+
+window.setGear=(g)=>{
+ if(Math.abs(speed)>2){
+  document.getElementById("message").textContent="Stop the car before changing gear";
+  return;
+ }
+ gear=g;
+ document.getElementById("gear").textContent=gear;
+};
+
 addEventListener("keydown",e=>{
- keys[e.key.toLowerCase()]=true;
- if([" ","arrowup","arrowdown","arrowleft","arrowright"].includes(e.key.toLowerCase()))e.preventDefault();
- if(e.key.toLowerCase()==="c")changeCamera();
- if(e.key.toLowerCase()==="l")toggleLights();
- if(e.key.toLowerCase()==="h")horn();
+ const k=e.key.toLowerCase();
+ keys[k]=true;
+ if([" ","arrowup","arrowdown","arrowleft","arrowright"].includes(k))e.preventDefault();
+ if(k==="c")changeCamera();
+ if(k==="l")toggleLights();
+ if(k==="h")horn();
+ if(k==="p")setGear("P");
+ if(k==="r")setGear("R");
+ if(k==="n")setGear("N");
+ if(k==="d")setGear("D");
 });
 addEventListener("keyup",e=>keys[e.key.toLowerCase()]=false);
 
-function holdButton(id,key){
+function hold(id,key){
  const el=document.getElementById(id);
  el.addEventListener("pointerdown",e=>{e.preventDefault();keys[key]=true;});
  for(const ev of ["pointerup","pointerleave","pointercancel"])
   el.addEventListener(ev,()=>keys[key]=false);
 }
-holdButton("gas","w");holdButton("brake","s");
-holdButton("left","a");holdButton("right","d");
+hold("gas","w");hold("brake","s");hold("left","a");hold("right","d");hold("hand"," ");
 
-let speed=0,steer=0,fuel=100,handbrake=false;
-let gear="D";
-let last=performance.now();
-let hornAudio=null;
 function horn(){
  try{
-  const ctx=new AudioContext();
-  const osc=ctx.createOscillator(),gain=ctx.createGain();
-  osc.frequency.value=420;gain.gain.value=.12;
+  const ctx=new AudioContext(),osc=ctx.createOscillator(),gain=ctx.createGain();
+  osc.frequency.value=420;gain.gain.value=.1;
   osc.connect(gain);gain.connect(ctx.destination);
-  osc.start();osc.stop(ctx.currentTime+.35);
+  osc.start();osc.stop(ctx.currentTime+.3);
  }catch(e){}
 }
-let signalTimer=0;
-function updateSignals(dt){
- signalTimer+=dt;
- const phase=signalTimer%18;
- for(const s of trafficSignals){
-  s.red.material.emissive.set(phase<8?0xff0000:0x000000);
-  s.yellow.material.emissive.set(phase>=8&&phase<10?0xffbb00:0x000000);
-  s.green.material.emissive.set(phase>=10?0x00ff00:0x000000);
- }
-}
+let last=performance.now();
 
 function update(dt){
  const forward=keys.w||keys.arrowup;
  const backward=keys.s||keys.arrowdown;
  const left=keys.a||keys.arrowleft;
  const right=keys.d||keys.arrowright;
- handbrake=keys[" "];
- if(forward){speed+=18*dt;}
- else if(backward){speed-=22*dt;}
+ const hand=keys[" "];
+
+ const accelerating=forward&&gear==="D"&&fuel>0&&engineOn;
+ const reversing=backward&&gear==="R"&&fuel>0&&engineOn;
+ if(accelerating)speed+=15*dt;
+ else if(reversing)speed-=10*dt;
+ else if(backward&&gear==="D")speed-=24*dt;
+ else if(forward&&gear==="R")speed+=20*dt;
  else speed*=Math.pow(.985,dt*60);
- if(handbrake)speed*=Math.pow(.91,dt*60);
- speed=THREE.MathUtils.clamp(speed,-35,150);
- steer+=(right?1:0)-(left?1:0);
- if(!left&&!right)steer*=.82;
- steer=THREE.MathUtils.clamp(steer,-1,1);
- car.rotation.y+=steer*speed*.00085;
+
+ if(gear==="P"||gear==="N")speed*=Math.pow(.9,dt*60);
+ if(hand)speed*=Math.pow(.82,dt*60);
+ if(backward&&gear!=="R")speed*=Math.pow(.9,dt*60);
+ speed=THREE.MathUtils.clamp(speed,-24,145);
+
+ const steeringInput=(right?1:0)-(left?1:0);
+ steer=THREE.MathUtils.lerp(steer,steeringInput,.12);
+ const grip=1-Math.min(Math.abs(speed)/190,.55);
+ car.rotation.y+=steer*speed*.0008*grip;
+
+ const oldX=car.position.x,oldZ=car.position.z;
  car.position.x-=Math.sin(car.rotation.y)*speed*dt;
  car.position.z-=Math.cos(car.rotation.y)*speed*dt;
- car.position.y=.8+Math.sin(performance.now()*.01)*.015;
+
+ // Building collision
+ for(const o of obstacles){
+  if(Math.abs(car.position.x-o.x)<o.w/2+1.1 &&
+     Math.abs(car.position.z-o.z)<o.d/2+2){
+   car.position.x=oldX;car.position.z=oldZ;
+   speed*=-.2;
+   damage=Math.min(100,damage+Math.abs(speed)*.025);
+   break;
+  }
+ }
+
+ // Traffic collision
+ for(const t of traffic){
+  if(car.position.distanceTo(t.g.position)<3.1){
+   speed*=.65;
+   damage=Math.min(100,damage+2);
+   document.getElementById("message").textContent="Traffic collision!";
+  }
+  t.g.position.z-=t.speed*dt;
+  if(t.g.position.z<car.position.z-130)t.g.position.z=car.position.z+250;
+ }
+
+ // Suspension simulation
+ const bump=Math.sin(performance.now()*.012)*.018*Math.min(Math.abs(speed)/35,1);
+ suspension+=(.8+bump-suspension)*Math.min(1,dt*8);
+ car.position.y=suspension;
+ car.rotation.z=THREE.MathUtils.lerp(car.rotation.z,-steer*speed*.0004,.08);
+
  wheels.forEach(w=>w.rotation.x-=speed*dt*1.5);
  fuel=Math.max(0,fuel-Math.abs(speed)*dt*.00012);
- if(fuel<=0)speed*=.98;
+ if(fuel===0)engineOn=false;
 
- traffic.forEach(t=>{
-  t.g.position.z-=t.speed*dt;
-  if(t.g.position.z<car.position.z-150)t.g.position.z=car.position.z+350;
- });
- people.forEach(p=>{
+ pedestrians.forEach(p=>{
   p.phase+=dt;
-  p.g.position.x=p.origin+Math.sin(p.phase)*1.8;
+  p.g.position.x=p.origin+Math.sin(p.phase)*1.5;
  });
- rainGroup.position.set(car.position.x,0,car.position.z);
- updateSignals(dt);
+
+ rain.position.set(car.position.x,0,car.position.z);
+
  document.getElementById("speedValue").textContent=Math.round(Math.abs(speed)*.85);
+ document.getElementById("rpm").textContent=Math.round(800+Math.abs(speed)*42);
  document.getElementById("fuel").textContent=Math.round(fuel);
- document.getElementById("rpm").textContent=Math.round(800+Math.abs(speed)*45);
- document.getElementById("gear").textContent=speed<-.5?"R":"D";
- document.getElementById("message").textContent=
-  Math.abs(speed)<1?"Ready to drive — explore the world!":"Exploring the open world";
+ document.getElementById("damage").textContent=Math.round(damage);
+ document.getElementById("gear").textContent=gear;
+ if(fuel===0)document.getElementById("message").textContent="Out of fuel!";
+ else if(gear==="P")document.getElementById("message").textContent="Parked";
+ else if(Math.abs(speed)<1)document.getElementById("message").textContent="Ready to drive";
+ else document.getElementById("message").textContent="Enjoy driving!";
 }
 
 function updateCamera(){
- const offset=new THREE.Vector3(0, cameraMode===0?5:2.3, cameraMode===0?9:4);
  if(cameraMode===0){
-  offset.applyAxisAngle(new THREE.Vector3(0,1,0),car.rotation.y);
+  const offset=new THREE.Vector3(0,5,10).applyAxisAngle(new THREE.Vector3(0,1,0),car.rotation.y);
   camera.position.lerp(car.position.clone().add(offset),.09);
   camera.lookAt(car.position.x,car.position.y+1,car.position.z-3);
  }else{
-  camera.position.copy(car.position).add(new THREE.Vector3(0,1.4,0));
+  camera.position.copy(car.position).add(new THREE.Vector3(0,1.25,0));
   camera.rotation.set(0,car.rotation.y,0);
  }
 }
 
 function drawMap(){
  const c=document.getElementById("map"),ctx=c.getContext("2d");
- ctx.clearRect(0,0,125,125);
- ctx.fillStyle="#193c2a";ctx.fillRect(0,0,125,125);
+ ctx.fillStyle="#183a2b";ctx.fillRect(0,0,110,110);
  ctx.strokeStyle="#858b91";ctx.lineWidth=7;
- ctx.beginPath();ctx.moveTo(62,0);ctx.lineTo(62,125);
- ctx.moveTo(0,62);ctx.lineTo(125,62);ctx.stroke();
- ctx.fillStyle="#e9e9e9";
- for(let i=0;i<traffic.length;i++){
-  const dx=(traffic[i].g.position.x-car.position.x)*.22;
-  const dz=(traffic[i].g.position.z-car.position.z)*.22;
-  if(Math.abs(dx)<55&&Math.abs(dz)<55){
-   ctx.fillRect(62+dx-2,62+dz-2,4,4);
-  }
- }
- ctx.fillStyle="#ff4040";ctx.beginPath();
- ctx.arc(62,62,5,0,Math.PI*2);ctx.fill();
- ctx.fillStyle="white";ctx.font="9px Arial";ctx.fillText("YOU",68,60);
+ ctx.beginPath();ctx.moveTo(55,0);ctx.lineTo(55,110);ctx.moveTo(0,55);ctx.lineTo(110,55);ctx.stroke();
+ ctx.fillStyle="#ff4040";ctx.beginPath();ctx.arc(55,55,5,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle="white";ctx.font="9px Arial";ctx.fillText("YOU",62,53);
 }
 
 function animate(now){
