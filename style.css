@@ -1,0 +1,252 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background: #080d16;
+  color: white;
+  font-family: Arial, sans-serif;
+  overflow-x: hidden;
+}
+
+.background {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse at 75% 45%, #153b58 0%, transparent 45%),
+    linear-gradient(135deg, #080d16, #101b2b);
+}
+
+.topbar {
+  height: 75px;
+  padding: 0 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #ffffff18;
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.logo span {
+  color: #43d5ff;
+}
+
+.status {
+  color: #59e6a1;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.screen {
+  min-height: calc(100vh - 130px);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  padding: 50px 7%;
+  gap: 30px;
+}
+
+.eyebrow {
+  color: #43d5ff;
+  font-size: 11px;
+  letter-spacing: 4px;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+h1 {
+  font-size: clamp(45px, 7vw, 85px);
+  line-height: .95;
+  letter-spacing: -4px;
+}
+
+h1 span {
+  color: #43d5ff;
+}
+
+.intro {
+  color: #aab8ca;
+  margin: 25px 0;
+  line-height: 1.7;
+}
+
+.menu {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 330px;
+}
+
+button {
+  cursor: pointer;
+  border: 1px solid #ffffff25;
+  background: #152337;
+  color: white;
+  padding: 16px 20px;
+  text-align: left;
+  font-weight: bold;
+  letter-spacing: 1px;
+  transition: .2s;
+}
+
+button:hover {
+  border-color: #43d5ff;
+  background: #203d59;
+  transform: translateY(-2px);
+}
+
+button.primary {
+  background: #43d5ff;
+  color: #07111c;
+  border: none;
+}
+
+.car-scene {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 350px;
+  position: relative;
+}
+
+.light {
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  background: #43d5ff;
+  filter: blur(130px);
+  opacity: .2;
+}
+
+.car-placeholder {
+  position: relative;
+  text-align: center;
+}
+
+.car-icon {
+  font-size: clamp(110px, 20vw, 220px);
+  filter: drop-shadow(0 20px 25px #000);
+}
+
+.car-label,
+.car-placeholder p {
+  color: #91a7bc;
+  font-size: 10px;
+  letter-spacing: 3px;
+  margin-top: 15px;
+}
+
+footer {
+  display: flex;
+  justify-content: space-between;
+  padding: 20px 6%;
+  border-top: 1px solid #ffffff18;
+  color: #71849a;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.panel {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  background: #000c;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.hidden {
+  display: none;
+}
+
+.panel-card {
+  position: relative;
+  width: min(600px, 100%);
+  padding: 35px;
+  background: #101d2d;
+  border: 1px solid #43d5ff55;
+  border-radius: 12px;
+}
+
+.panel-card h2 {
+  margin-bottom: 25px;
+}
+
+.close {
+  position: absolute;
+  right: 15px;
+  top: 15px;
+  padding: 5px 12px;
+  font-size: 24px;
+}
+
+.controller-options {
+  display: grid;
+  gap: 12px;
+}
+
+.control-option {
+  display: grid;
+  grid-template-columns: 45px 1fr;
+  gap: 5px 12px;
+  align-items: center;
+}
+
+.control-option span {
+  grid-row: span 2;
+  font-size: 28px;
+}
+
+.control-option strong {
+  font-size: 13px;
+}
+
+.control-option small {
+  color: #9aacc0;
+}
+
+.message {
+  margin-top: 22px;
+  color: #43d5ff;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+@media (max-width: 750px) {
+  .screen {
+    grid-template-columns: 1fr;
+    padding: 55px 7%;
+  }
+
+  .car-scene {
+    min-height: 180px;
+  }
+
+  .car-icon {
+    font-size: 120px;
+  }
+
+  footer {
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .topbar {
+    padding: 0 5%;
+  }
+
+  .logo {
+    font-size: 16px;
+  }
+}
