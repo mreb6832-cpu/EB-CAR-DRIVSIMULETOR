@@ -1,0 +1,437 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EB CAR DRIVSIMULETOR - Driving</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      overflow: hidden;
+      background: #101820;
+      color: white;
+      font-family: Arial, sans-serif;
+    }
+    #game {
+      position: fixed;
+      inset: 0;
+    }
+    canvas { display: block; }
+    #topbar {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      pointer-events: none;
+    }
+    .panel {
+      background: #07131ddd;
+      border: 1px solid #ffffff33;
+      border-radius: 12px;
+      padding: 12px 16px;
+      pointer-events: auto;
+    }
+    #speed {
+      font-size: 30px;
+      font-weight: bold;
+      color: #43d9ff;
+    }
+    #unit { font-size: 12px; color: #b8c8d0; }
+    button {
+      border: 0;
+      border-radius: 10px;
+      padding: 12px 16px;
+      color: white;
+      background: #087da5;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    #help {
+      position: fixed;
+      top: 95px;
+      left: 12px;
+      font-size: 12px;
+      line-height: 1.6;
+      color: #e7f4f8;
+      background: #07131dbb;
+      padding: 10px;
+      border-radius: 9px;
+    }
+    #controls {
+      position: fixed;
+      bottom: 18px;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      padding: 0 18px;
+      pointer-events: none;
+    }
+    .control-group {
+      display: flex;
+      gap: 10px;
+      pointer-events: auto;
+    }
+    .drive-btn {
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      background: #071b2ddd;
+      border: 2px solid #56dfff;
+      font-size: 13px;
+      touch-action: none;
+      user-select: none;
+    }
+    .drive-btn.active { background: #087da5; }
+    #message {
+      position: fixed;
+      left: 50%;
+      bottom: 105px;
+      transform: translateX(-50%);
+      background: #07131ddd;
+      padding: 9px 14px;
+      border-radius: 9px;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+    @media (max-width: 600px) {
+      #help { display: none; }
+      .drive-btn { width: 58px; height: 58px; }
+      #speed { font-size: 24px; }
+      .panel { padding: 9px 12px; }
+      #controls { padding: 0 10px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="game"></div>
+
+  <div id="topbar">
+    <div class="panel">
+      <div id="speed">0 <span id="unit">KM/H</span></div>
+      <div id="gear">GEAR: N</div>
+    </div>
+    <button onclick="location.href='garage.html'">EXIT</button>
+  </div>
+
+  <div id="help">
+    W / ↑ : ACCELERATE<br>
+    S / ↓ : BRAKE / REVERSE<br>
+    A / ← : LEFT<br>
+    D / → : RIGHT<br>
+    SPACE : HANDBRAKE
+  </div>
+
+  <div id="controls">
+    <div class="control-group">
+      <button class="drive-btn" data-control="left">LEFT</button>
+      <button class="drive-btn" data-control="right">RIGHT</button>
+    </div>
+    <div class="control-group">
+      <button class="drive-btn" data-control="brake">BRAKE</button>
+      <button class="drive-btn" data-control="gas">GAS</button>
+    </div>
+  </div>
+
+  <div id="message">EB CAR DRIVSIMULETOR · FREE DRIVE</div>
+
+  <script type="module">
+    import * as THREE from
+      'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x87b8d5);
+    scene.fog = new THREE.Fog(0x87b8d5, 65, 240);
+
+    const camera = new THREE.PerspectiveCamera(
+      65, window.innerWidth / window.innerHeight, 0.1, 500
+    );
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    document.getElementById('game').appendChild(renderer.domElement);
+
+    scene.add(new THREE.HemisphereLight(0xffffff, 0x526044, 2));
+
+    const sun = new THREE.DirectionalLight(0xffffff, 2.2);
+    sun.position.set(-25, 45, 20);
+    sun.castShadow = true;
+    sun.shadow.mapSize.set(1024, 1024);
+    scene.add(sun);
+
+    // Ground
+    const ground = new THREE.Mesh(
+      new THREE.PlaneGeometry(500, 500),
+      new THREE.MeshStandardMaterial({ color: 0x47734a })
+    );
+    ground.rotation.x = -Math.PI / 2;
+    ground.receiveShadow = true;
+    scene.add(ground);
+
+    // Road
+    const road = new THREE.Mesh(
+      new THREE.PlaneGeometry(14, 500),
+      new THREE.MeshStandardMaterial({ color: 0x30343a })
+    );
+    road.rotation.x = -Math.PI / 2;
+    road.position.y = 0.025;
+    road.receiveShadow = true;
+    scene.add(road);
+
+    // Road centre markings
+    for (let z = -240; z < 250; z += 12) {
+      const line = new THREE.Mesh(
+        new THREE.BoxGeometry(0.18, 0.035, 5),
+        new THREE.MeshStandardMaterial({ color: 0xffffff })
+      );
+      line.position.set(0, 0.06, z);
+      scene.add(line);
+    }
+
+    // Roadside buildings
+    for (let i = 0; i < 42; i++) {
+      const side = i % 2 === 0 ? 1 : -1;
+      const height = 5 + Math.random() * 15;
+      const width = 5 + Math.random() * 5;
+      const depth = 6 + Math.random() * 8;
+
+      const building = new THREE.Mesh(
+        new THREE.BoxGeometry(width, height, depth),
+        new THREE.MeshStandardMaterial({
+          color: [0x9ca9b0, 0xc3b49b, 0x788b9a, 0xb5b8b2][i % 4]
+        })
+      );
+
+      building.position.set(
+        side * (13 + Math.random() * 12),
+        height / 2,
+        -230 + i * 11
+      );
+      building.castShadow = true;
+      building.receiveShadow = true;
+      scene.add(building);
+    }
+
+    // Trees
+    for (let i = 0; i < 65; i++) {
+      const side = i % 2 === 0 ? 1 : -1;
+      const z = -240 + Math.random() * 480;
+      const x = side * (17 + Math.random() * 17);
+
+      const trunk = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.25, 0.35, 2.2, 8),
+        new THREE.MeshStandardMaterial({ color: 0x68452a })
+      );
+      trunk.position.set(x, 1.1, z);
+      scene.add(trunk);
+
+      const leaves = new THREE.Mesh(
+        new THREE.SphereGeometry(1.5 + Math.random(), 8, 8),
+        new THREE.MeshStandardMaterial({ color: 0x236b35 })
+      );
+      leaves.position.set(x, 3.2, z);
+      leaves.castShadow = true;
+      scene.add(leaves);
+    }
+
+    // Car group
+    const car = new THREE.Group();
+    scene.add(car);
+
+    const paint = new THREE.MeshStandardMaterial({
+      color: 0xf2f4f5,
+      metalness: 0.65,
+      roughness: 0.28
+    });
+    const glass = new THREE.MeshStandardMaterial({
+      color: 0x182b3a,
+      metalness: 0.3,
+      roughness: 0.15
+    });
+    const black = new THREE.MeshStandardMaterial({ color: 0x111318 });
+    const red = new THREE.MeshStandardMaterial({
+      color: 0xff2222,
+      emissive: 0x550000
+    });
+
+    function addBox(parent, w, h, d, material, x, y, z) {
+      const mesh = new THREE.Mesh(
+        new THREE.BoxGeometry(w, h, d), material
+      );
+      mesh.position.set(x, y, z);
+      mesh.castShadow = true;
+      mesh.receiveShadow = true;
+      parent.add(mesh);
+      return mesh;
+    }
+
+    addBox(car, 2.05, 0.55, 4.3, paint, 0, 0.85, 0);
+    addBox(car, 1.7, 0.75, 2.1, glass, 0, 1.48, -0.15);
+    addBox(car, 2.0, 0.12, 1.0, paint, 0, 0.65, 1.55);
+
+    // Front lights and rear lights
+    addBox(car, 0.48, 0.18, 0.08,
+      new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0x777777 }),
+      -0.68, 0.92, 2.17);
+    addBox(car, 0.48, 0.18, 0.08,
+      new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0x777777 }),
+      0.68, 0.92, 2.17);
+    addBox(car, 0.45, 0.2, 0.08, red, -0.7, 0.92, -2.17);
+    addBox(car, 0.45, 0.2, 0.08, red, 0.7, 0.92, -2.17);
+
+    const wheels = [];
+    for (const x of [-1.05, 1.05]) {
+      for (const z of [-1.4, 1.4]) {
+        const wheel = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.43, 0.43, 0.28, 20),
+          black
+        );
+        wheel.rotation.z = Math.PI / 2;
+        wheel.position.set(x, 0.48, z);
+        wheel.castShadow = true;
+        car.add(wheel);
+        wheels.push(wheel);
+      }
+    }
+
+    car.position.set(0, 0, 0);
+
+    // Driving state
+    const keys = {};
+    const touch = { gas: false, brake: false, left: false, right: false };
+    let speed = 0;
+    let steering = 0;
+    let heading = 0;
+
+    window.addEventListener('keydown', e => {
+      keys[e.key.toLowerCase()] = true;
+      if (['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key)) {
+        e.preventDefault();
+      }
+    });
+
+    window.addEventListener('keyup', e => {
+      keys[e.key.toLowerCase()] = false;
+    });
+
+    document.querySelectorAll('[data-control]').forEach(button => {
+      const control = button.dataset.control;
+
+      const start = e => {
+        e.preventDefault();
+        touch[control] = true;
+        button.classList.add('active');
+        button.setPointerCapture(e.pointerId);
+      };
+
+      const stop = e => {
+        e.preventDefault();
+        touch[control] = false;
+        button.classList.remove('active');
+      };
+
+      button.addEventListener('pointerdown', start);
+      button.addEventListener('pointerup', stop);
+      button.addEventListener('pointercancel', stop);
+      button.addEventListener('lostpointercapture', stop);
+    });
+
+    const speedText = document.getElementById('speed');
+    const gearText = document.getElementById('gear');
+
+    const clock = new THREE.Clock();
+
+    function animate() {
+      requestAnimationFrame(animate);
+
+      const dt = Math.min(clock.getDelta(), 0.04);
+
+      const gas = keys['w'] || keys['arrowup'] || touch.gas;
+      const brake = keys['s'] || keys['arrowdown'] || touch.brake;
+      const left = keys['a'] || keys['arrowleft'] || touch.left;
+      const right = keys['d'] || keys['arrowright'] || touch.right;
+      const handbrake = keys[' '];
+
+      // Acceleration, braking and reverse
+      if (gas) speed += 17 * dt;
+
+      if (brake) {
+        if (speed > 1) speed -= 30 * dt;
+        else speed -= 9 * dt;
+      }
+
+      if (!gas && !brake) {
+        speed *= Math.pow(0.985, dt * 60);
+      }
+
+      if (handbrake) speed *= Math.pow(0.93, dt * 60);
+
+      speed = THREE.MathUtils.clamp(speed, -12, 48);
+
+      // Steering
+      const steerInput = (left ? 1 : 0) - (right ? 1 : 0);
+      steering = THREE.MathUtils.damp(
+        steering, steerInput, 7, dt
+      );
+
+      const speedFactor = Math.min(Math.abs(speed) / 12, 1);
+      heading += steering * speedFactor * Math.sign(speed || 1) * 1.5 * dt;
+
+      car.rotation.y = heading;
+
+      // Move car in its forward direction
+      car.position.x += Math.sin(heading) * speed * dt;
+      car.position.z += Math.cos(heading) * speed * dt;
+
+      // Spin wheels
+      wheels.forEach(wheel => {
+        wheel.rotation.x += speed * dt * 1.7;
+      });
+
+      // Follow camera
+      const behind = new THREE.Vector3(
+        -Math.sin(heading) * 8,
+        4.5,
+        -Math.cos(heading) * 8
+      );
+
+      const desiredCamera = car.position.clone().add(behind);
+      camera.position.lerp(desiredCamera, 1 - Math.pow(0.001, dt));
+      camera.lookAt(
+        car.position.x,
+        car.position.y + 1.1,
+        car.position.z
+      );
+
+      speedText.innerHTML =
+        Math.round(Math.abs(speed) * 3.6) +
+        ' <span id="unit">KM/H</span>';
+
+      gearText.textContent =
+        'GEAR: ' + (speed < -0.5 ? 'R' : speed > 0.5 ? 'D' : 'N');
+
+      renderer.render(scene, camera);
+    }
+
+    camera.position.set(0, 5, -9);
+    camera.lookAt(0, 1, 0);
+    animate();
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    });
+  </script>
+</body>
+</html>
